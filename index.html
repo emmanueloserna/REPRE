@@ -6,7 +6,7 @@
 <title>Pitch representación estudiantil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Raleway:wght@500;700;800&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800;900&family=Raleway:wght@500;700;800&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
 <style>
 :root{
   --azul:#3456B5; --azul-osc:#2A479C; --amarillo:#F7C21B; --crema:#FBF3DC;
@@ -87,15 +87,6 @@ body{font-family:var(--texto);color:var(--crema)}
 .fila .d{color:var(--tinta);font-size:52px}
 .fila .check{opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .3s ease,transform .4s cubic-bezier(.3,1.6,.5,1)}
 .activa .fila .check,.estatico .fila .check{opacity:1;transform:none}
-.cel{position:absolute;width:470px;height:900px;border-radius:64px;background:var(--tinta);padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.cel .pant{width:100%;height:100%;border-radius:48px;background:var(--crema);overflow:hidden;padding:64px 26px 26px;color:var(--tinta);position:relative}
-.cel .pant::before{content:"";position:absolute;top:18px;left:50%;width:120px;height:30px;border-radius:20px;background:var(--tinta);transform:translateX(-50%)}
-.tarj{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 6px 16px rgba(27,27,27,.1);margin-top:18px}
-.tarj h4{font:800 28px/1.15 var(--texto)}
-.tarj .meta{font:600 18px var(--texto);color:#5b6377;margin-top:6px}
-.tarj .meta i{font-style:normal;background:var(--amarillo);color:var(--tinta);padding:2px 8px;border-radius:6px;font-weight:800}
-.tarj q{display:block;font:500 22px/1.35 var(--texto);margin-top:10px}
-.estrellas{color:#E0A800;font-size:24px;letter-spacing:2px;margin-top:6px}
 .sello{position:absolute;font:800 18px var(--texto);text-transform:uppercase;color:var(--rojo);border:3px solid var(--rojo);border-radius:8px;padding:5px 10px;transform:rotate(-8deg);background:rgba(255,255,255,.85)}
 .burbuja{border-radius:24px;padding:16px 26px;font:600 30px/1.3 var(--texto);margin-bottom:16px;width:fit-content;max-width:620px}
 .burbuja.ruido{background:rgba(251,243,220,.14);color:rgba(251,243,220,.55)}
@@ -118,6 +109,36 @@ body{font-family:var(--texto);color:var(--crema)}
 .red circle{fill:rgba(251,243,220,.35);transition:fill .4s ease}
 .activa .red line,.estatico .red line{stroke-dashoffset:0}
 .activa .red circle,.estatico .red circle{fill:var(--crema)}
+/* propuesta 2: página web con la identidad de EAFIT (Inter, #171717, #146AEF, #000066) */
+.web{position:absolute;width:900px;height:720px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.38);font-family:'Inter',sans-serif;color:#171717}
+.web .barra{height:54px;background:#EEEEEE;display:flex;align-items:center;gap:10px;padding:0 20px}
+.web .barra i{width:14px;height:14px;border-radius:50%;background:#C9C9C9}
+.web .url{margin-left:18px;flex:1;height:34px;border-radius:17px;background:#fff;display:flex;align-items:center;padding:0 18px;font:500 17px 'Inter';color:#4B4B4B}
+.web .cab{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid #EEEEEE}
+.web .marca{font:900 13px/1 'Inter';letter-spacing:.04em;color:#000066}
+.web .marca b{display:block;font-size:34px;letter-spacing:-.01em;margin-top:2px}
+.web nav{display:flex;gap:26px;font:500 18px 'Inter';color:#171717}
+.web nav span:last-child{color:#146AEF;font-weight:700}
+.web .hero{position:relative;height:250px;overflow:hidden}
+.web .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.web .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15))}
+.web .hero div{position:absolute;left:34px;top:34px;z-index:1;color:#fff}
+.web .hero h4{font:900 50px/1.02 'Inter';letter-spacing:-.02em}
+.web .buscar{margin-top:20px;width:470px;height:52px;background:#fff;border-radius:5px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;font:500 18px 'Inter';color:#656565}
+.web .buscar span{background:#146AEF;color:#fff;border-radius:5px;padding:8px 16px;font-weight:700;font-size:17px}
+.web .filtros{display:flex;gap:10px;padding:20px 34px 0}
+.web .filtros span{font:700 16px 'Inter';border:1.5px solid #171717;border-radius:5px;padding:6px 12px}
+.web .filtros span.on{background:#171717;color:#fff}
+.web .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 34px}
+.web .ficha{border:1px solid #E2E2E2;border-radius:5px;padding:18px 20px;background:#F6F6F6}
+.web .ficha h5{font:800 23px/1.15 'Inter';letter-spacing:-.01em}
+.web .ficha .vis{display:inline-block;margin-top:8px;font:700 15px 'Inter';color:#146AEF}
+.web .ficha .nivel{display:flex;gap:4px;margin-top:10px}
+.web .ficha .nivel i{width:30px;height:8px;border-radius:2px;background:#146AEF}
+.web .ficha .nivel i.off{background:#D6D6D6}
+.web .ficha p{font:500 18px/1.35 'Inter';color:#333;margin-top:10px}
+.web .bloq{grid-column:1/-1;position:relative;background:#fff;border-style:dashed}
+.web .bloq p{margin:0;font-size:20px;color:#656565}
 /* pilares: templo */
 .templo{position:absolute;left:330px;top:150px;width:1260px;height:880px}
 .frontis{position:absolute;left:0;top:0;width:1260px;height:250px;transform:translateY(-140px);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1) 1.3s,opacity .3s ease 1.3s}
@@ -363,32 +384,21 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="num">16/23</p>
 </section>
 
-<!-- · PROPUESTA 2: APP DE PROFESORES -->
-<section class="slide" data-nota="La app. Recalcar dos cosas: dice en qué semestre la vio, y se opina de la clase, no de la persona. Señalar el comentario tachado.">
+<!-- · PROPUESTA 2: PÁGINA DE PROFESORES -->
+<section class="slide" data-nota="La página. Recalcar dos cosas: dice en qué semestre la vio, y se opina de la clase, no de la persona. Señalar el comentario tachado.">
   <p class="prop e e1"><b>2/5</b> <span style="color:var(--crema)">pilar información</span> · para matricular informados</p>
-  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:120px;width:1050px">Una app de <span class="y">recomendaciones de profesores.</span></h2>
-  <p class="cuerpo e e3" style="position:absolute;left:84px;top:600px;width:880px;font-size:34px">Cada estudiante dice <b>en qué semestre vio la materia</b> y opina sobre <b>la clase</b>.</p>
-  <p class="mano e e4" style="position:absolute;left:90px;top:780px;font-size:56px">opiniones sí. ataques personales, no.</p>
-  <div class="cel e e2" style="height:780px;left:1290px;top:150px;transform:rotate(3deg)">
-    <div class="pant">
-      <p style="font:800 30px var(--texto)">Recomendaciones</p>
-      <p style="font:600 19px var(--texto);color:#5b6377;margin-top:4px">Administración de Negocios · EAFIT</p>
-      <div class="tarj">
-        <h4>Contabilidad financiera</h4>
-        <p class="meta">visto en <i>2026-1</i></p>
-        <p class="estrellas">★★★★☆</p>
-        <q>Exigente, pero explica con casos reales. Los talleres valen la pena.</q>
-      </div>
-      <div class="tarj">
-        <h4>Microeconomía</h4>
-        <p class="meta">visto en <i>2025-2</i></p>
-        <p class="estrellas">★★★★★</p>
-        <q>Llegar con la lectura hecha. Los parciales salen de ahí.</q>
-      </div>
-      <div class="tarj" style="position:relative">
-        <q style="margin-top:0"><span class="tachon">“Ese profe es un…”</span></q>
-        <span class="sello" style="right:14px;bottom:-14px">no se publica</span>
-      </div>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:104px;width:800px">Una página de <span class="y">recomendaciones de profesores.</span></h2>
+  <p class="cuerpo e e3" style="position:absolute;left:84px;top:650px;width:780px;font-size:34px">Cada estudiante dice <b>en qué semestre vio la materia</b> y opina sobre <b>la clase</b>.</p>
+  <p class="mano e e4" style="position:absolute;left:90px;top:840px;font-size:54px">opiniones sí. ataques personales, no.</p>
+  <div class="web e e2" style="left:960px;top:230px;transform:rotate(1.5deg)" aria-label="Maqueta de la página de recomendaciones">
+    <div class="barra"><i></i><i></i><i></i><span class="url">recomendaciones · Administración de Negocios</span></div>
+    <div class="cab"><p class="marca">UNIVERSIDAD<b>EAFIT</b></p><nav><span>Materias</span><span>Profesores</span><span>Opinar</span></nav></div>
+    <div class="hero"><img src="img/campus-eafit.jpg" alt=""><div><h4>Matricula<br>informado.</h4><p class="buscar">Busca una materia<span>Buscar</span></p></div></div>
+    <div class="filtros"><span class="on">Todas</span><span>Visto en 2026-1</span><span>Visto en 2025-2</span></div>
+    <div class="rejilla">
+      <div class="ficha"><h5>Contabilidad financiera</h5><span class="vis">Visto en 2026-1</span><div class="nivel"><i></i><i></i><i></i><i></i><i class="off"></i></div><p>Exigente, pero explica con casos reales.</p></div>
+      <div class="ficha"><h5>Microeconomía</h5><span class="vis">Visto en 2025-2</span><div class="nivel"><i></i><i></i><i></i><i></i><i></i></div><p>Llegar con la lectura hecha.</p></div>
+      <div class="ficha bloq"><p><span class="tachon">“Ese profe es un…”</span></p><span class="sello" style="right:20px;top:14px">no se publica</span></div>
     </div>
   </div>
   <p class="num">17/23</p>
