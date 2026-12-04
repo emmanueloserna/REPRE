@@ -91,28 +91,33 @@ body{font-family:var(--texto);color:var(--crema)}
 .cel .pant{width:100%;height:100%;border-radius:48px;background:var(--crema);overflow:hidden;padding:64px 26px 26px;color:var(--tinta);position:relative}
 .cel .pant::before{content:"";position:absolute;top:18px;left:50%;width:120px;height:30px;border-radius:20px;background:var(--tinta);transform:translateX(-50%)}
 .tarj{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 6px 16px rgba(27,27,27,.1);margin-top:18px}
-.tarj h4{font:800 25px/1.15 var(--texto)}
+.tarj h4{font:800 28px/1.15 var(--texto)}
 .tarj .meta{font:600 18px var(--texto);color:#5b6377;margin-top:6px}
 .tarj .meta i{font-style:normal;background:var(--amarillo);color:var(--tinta);padding:2px 8px;border-radius:6px;font-weight:800}
-.tarj q{display:block;font:500 20px/1.35 var(--texto);margin-top:10px}
+.tarj q{display:block;font:500 22px/1.35 var(--texto);margin-top:10px}
 .estrellas{color:#E0A800;font-size:24px;letter-spacing:2px;margin-top:6px}
 .sello{position:absolute;font:800 18px var(--texto);text-transform:uppercase;color:var(--rojo);border:3px solid var(--rojo);border-radius:8px;padding:5px 10px;transform:rotate(-8deg);background:rgba(255,255,255,.85)}
-.burbuja{border-radius:22px;padding:16px 24px;font:600 24px/1.3 var(--texto);margin-bottom:14px;width:fit-content;max-width:540px}
+.burbuja{border-radius:24px;padding:16px 26px;font:600 30px/1.3 var(--texto);margin-bottom:16px;width:fit-content;max-width:620px}
 .burbuja.ruido{background:rgba(251,243,220,.14);color:rgba(251,243,220,.55)}
 .burbuja.limpia{background:var(--crema);color:var(--tinta);display:flex;gap:14px;align-items:center}
-.burbuja.limpia i{font-style:normal;background:var(--amarillo);border-radius:8px;padding:2px 10px;font-weight:800;font-size:20px}
+.burbuja.limpia i{font-style:normal;background:var(--amarillo);border-radius:8px;padding:2px 12px;font-weight:800;font-size:24px}
 .casilla{display:flex;align-items:center;gap:30px;padding:18px 0}
 .casilla .box{width:84px;height:84px;border:5px solid var(--tinta);border-radius:6px;position:relative;flex:none}
 .casilla .box::after{content:"✕";position:absolute;inset:-26px 0 0 -6px;font-family:var(--mano);font-size:120px;line-height:1;color:var(--rojo);opacity:0;transform:scale(1.6);transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.6,.5,1)}
 .casilla:nth-of-type(1) .box::after{transition-delay:.7s}.casilla:nth-of-type(2) .box::after{transition-delay:1s}.casilla:nth-of-type(3) .box::after{transition-delay:1.3s}
 .activa .casilla .box::after,.estatico .casilla .box::after{opacity:1;transform:none}
 .casilla .d{color:var(--tinta);font-size:72px}
-.semestres{position:absolute;left:110px;top:560px;width:1700px;height:300px}
-.sem{position:absolute;top:150px;width:120px;height:120px;border-radius:50%;background:var(--crema);color:var(--azul);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:52px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.semestres{position:absolute;left:110px;top:580px;width:1700px;height:300px}
+.sem{position:absolute;top:150px;width:120px;height:120px;font-size:64px !important;border-radius:50%;background:var(--crema);color:var(--azul);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:52px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .sem.y2{background:var(--amarillo);color:var(--tinta)}
 .arco{fill:none;stroke:var(--amarillo);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
 .activa .arco,.estatico .arco{stroke-dashoffset:0}
 
+/* el porqué: de puntos sueltos a red */
+.red line{stroke:var(--amarillo);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s cubic-bezier(.65,0,.35,1)}
+.red circle{fill:rgba(251,243,220,.35);transition:fill .4s ease}
+.activa .red line,.estatico .red line{stroke-dashoffset:0}
+.activa .red circle,.estatico .red circle{fill:var(--crema)}
 /* pilares: templo */
 .templo{position:absolute;left:330px;top:150px;width:1260px;height:880px}
 .frontis{position:absolute;left:0;top:0;width:1260px;height:250px;transform:translateY(-140px);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1) 1.3s,opacity .3s ease 1.3s}
@@ -127,9 +132,11 @@ body{font-family:var(--texto);color:var(--crema)}
 .gradas{position:absolute;left:-40px;top:762px;width:1340px}
 .gradas i{display:block;height:24px;margin:0 auto;background:var(--crema)}
 .gradas i+i{margin-top:4px}
-.sosten{position:absolute;top:840px;width:360px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.sosten span{font:800 19px var(--texto);background:var(--azul-osc);color:var(--crema);border:2px solid rgba(251,243,220,.4);padding:5px 12px;border-radius:30px}
+.sosten{position:absolute;top:836px;width:440px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sosten span{font:800 22px var(--texto);background:var(--azul-osc);color:var(--crema);border:2px solid rgba(251,243,220,.4);padding:5px 12px;border-radius:30px}
 .sosten span b{color:var(--amarillo);margin-right:6px}
+
+@media (prefers-reduced-motion:reduce){.slide,.e,.col,.frontis,.arco,.celda.f,.tachon::after,.check,.casilla .box::after,.red line,.red circle{transition:none !important}}
 
 #ayuda{position:fixed;z-index:9;right:16px;bottom:12px;font:500 13px var(--texto);color:rgba(251,243,220,.45)}
 @media print{#ayuda{display:none}}
@@ -162,7 +169,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </div>
   <div class="cinta" style="left:1390px;top:62px;transform:rotate(-6deg)"></div>
   <p class="credito" style="right:24px;bottom:16px">Gráfico: La República</p>
-  <p class="num">2/22</p>
+  <p class="num">2/23</p>
 </section>
 
 <!-- · EL NÚMERO 1 -->
@@ -175,7 +182,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d y e e4" style="position:absolute;left:76px;top:590px;font-size:230px;line-height:.9">10.000</p>
   <p class="mano e e5" style="position:absolute;left:90px;top:810px;font-size:52px">puntos. puntaje perfecto.</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: Grupo Bancolombia</p>
-  <p class="num">3/22</p>
+  <p class="num">3/23</p>
 </section>
 
 <!-- · PREGUNTA -->
@@ -184,7 +191,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <path d="M40 140 L18 60 L58 52 Z"/><path d="M98 104 L96 14 L136 20 Z"/><path d="M160 112 L196 34 L226 58 Z"/><path d="M196 166 L276 140 L282 178 Z"/>
   </svg>
   <h2 class="d e e1" style="position:absolute;left:80px;top:300px;font-size:250px">¿Saben qué<br><span class="y">estudió?</span></h2>
-  <p class="num">4/22</p>
+  <p class="num">4/23</p>
 </section>
 
 <!-- · LA RESPUESTA -->
@@ -194,7 +201,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <h2 class="d y e e2" style="position:absolute;left:80px;top:530px;font-size:150px">Aquí, en EAFIT.</h2>
   <p class="mano e e3" style="position:absolute;left:90px;top:740px;font-size:50px">(después hizo un MBA en Babson College)</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: Cambio</p>
-  <p class="num">5/22</p>
+  <p class="num">5/23</p>
 </section>
 
 <!-- · 16 DE 100 -->
@@ -209,7 +216,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </div>
   <div class="grilla" id="grilla100" style="left:1000px;top:100px"></div>
   <p class="credito" style="right:24px;bottom:16px">Fotos: Universidad EAFIT</p>
-  <p class="num">6/22</p>
+  <p class="num">6/23</p>
 </section>
 
 <!-- · LA RECTORA -->
@@ -221,7 +228,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e4" style="position:absolute;left:84px;top:640px;font-size:60px;width:820px">También <span class="y">administradora<br>de negocios</span> de EAFIT.</p>
   <p class="cuerpo e e5" style="position:absolute;left:84px;top:840px">Puesto <b>24</b> en Merco Líderes 2026.</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: El Espectador</p>
-  <p class="num">7/22</p>
+  <p class="num">7/23</p>
 </section>
 
 <!-- · LOS 7 -->
@@ -241,7 +248,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <div class="lider  e e5"><div class="marco"><img src="img/busto-velez.png" alt="Juan Camilo Vélez"></div><span class="pu">Puesto 90</span><h3>Juan Camilo Vélez</h3><p>Sufi</p></div>
   </div>
   <p class="credito" style="right:24px;bottom:16px">Fotos: Grupo Bancolombia, Valora Analitik, El Colombiano, El Espectador, La República, Universidad EAFIT</p>
-  <p class="num">8/22</p>
+  <p class="num">8/23</p>
 </section>
 
 <!-- · NO ES CASUALIDAD -->
@@ -251,7 +258,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e3" style="position:absolute;left:80px;top:460px;font-size:80px">de personas…</p>
   <h2 class="d y e e4" style="position:absolute;left:80px;top:640px;font-size:180px">Eso no es casualidad.</h2>
   <p class="credito" style="right:24px;bottom:16px">Población: proyección DANE</p>
-  <p class="num">9/22</p>
+  <p class="num">9/23</p>
 </section>
 
 <!-- · EL MITO -->
@@ -265,14 +272,14 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d" style="color:var(--tinta);font-size:96px">"La que se escoge por descarte."</p>
   </div>
   <div class="cinta" style="left:1560px;top:568px;transform:rotate(9deg)"></div>
-  <p class="num">10/22</p>
+  <p class="num">10/23</p>
 </section>
 
 <!-- · LA PREGUNTA INCÓMODA -->
 <section class="slide" data-nota="Entonces… pregunta directa. Sin sarcasmo.">
   <p class="mano e e1" style="position:absolute;left:80px;top:290px;font-size:56px;color:var(--amarillo)">entonces…</p>
   <h2 class="d e e2" style="position:absolute;left:80px;top:380px;font-size:136px;width:1600px">¿Por qué los que dicen eso <span class="y">no están en esa lista?</span></h2>
-  <p class="num">11/22</p>
+  <p class="num">11/23</p>
 </section>
 
 <!-- · EL SENTIDO -->
@@ -284,7 +291,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d e e4" style="font-size:118px;margin-top:20px">Liderar <span class="y">las transformaciones</span></p>
   </div>
   <p class="mano e e5" style="position:absolute;left:90px;top:840px;font-size:56px">de las organizaciones del país.</p>
-  <p class="num">12/22</p>
+  <p class="num">12/23</p>
 </section>
 
 <!-- · LA EXIGENCIA -->
@@ -301,7 +308,16 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d" style="color:var(--tinta);font-size:72px;margin-top:10px">Una formación a la altura de lo que vamos a liderar</p>
   </div>
   <div class="cinta" style="left:1560px;top:560px;transform:rotate(8deg)"></div>
-  <p class="num">13/22</p>
+  <p class="num">13/23</p>
+</section>
+
+<!-- · EL PORQUÉ -->
+<section class="slide" data-nota="El porqué. Bajar la voz en 'abandonados'. Mientras se dibujan las líneas: 'queremos que vuelvan a sentir acompañamiento'. De aquí salen los pilares.">
+  <p class="mano e e1" style="position:absolute;left:80px;top:150px;font-size:52px;color:var(--amarillo)">pero hoy…</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:230px;font-size:120px;width:900px">Muchos estudiantes se sienten <span class="y">abandonados.</span></h2>
+  <p class="mano e e4" style="position:absolute;left:90px;top:800px;font-size:60px;width:860px">queremos que vuelvan a sentir acompañamiento.</p>
+  <svg class="red" viewBox="0 0 860 820" aria-hidden="true" style="position:absolute;left:1000px;top:130px;width:860px;height:820px"><line pathLength="1" x1="371" y1="194" x2="468" y2="111" style="transition-delay:0.90s"/><line pathLength="1" x1="371" y1="194" x2="410" y2="346" style="transition-delay:0.93s"/><line pathLength="1" x1="444" y1="706" x2="469" y2="587" style="transition-delay:0.96s"/><line pathLength="1" x1="444" y1="706" x2="567" y2="672" style="transition-delay:0.99s"/><line pathLength="1" x1="89" y1="114" x2="166" y2="268" style="transition-delay:1.02s"/><line pathLength="1" x1="89" y1="114" x2="259" y2="78" style="transition-delay:1.05s"/><line pathLength="1" x1="588" y1="136" x2="468" y2="111" style="transition-delay:1.08s"/><line pathLength="1" x1="588" y1="136" x2="738" y2="225" style="transition-delay:1.11s"/><line pathLength="1" x1="99" y1="559" x2="244" y2="570" style="transition-delay:1.14s"/><line pathLength="1" x1="99" y1="559" x2="232" y2="421" style="transition-delay:1.17s"/><line pathLength="1" x1="371" y1="194" x2="259" y2="78" style="transition-delay:1.20s"/><line pathLength="1" x1="604" y1="474" x2="535" y2="359" style="transition-delay:1.23s"/><line pathLength="1" x1="604" y1="474" x2="724" y2="395" style="transition-delay:1.26s"/><line pathLength="1" x1="166" y1="268" x2="68" y2="326" style="transition-delay:1.29s"/><line pathLength="1" x1="166" y1="268" x2="232" y2="421" style="transition-delay:1.32s"/><line pathLength="1" x1="685" y1="682" x2="567" y2="672" style="transition-delay:1.35s"/><line pathLength="1" x1="685" y1="682" x2="788" y2="758" style="transition-delay:1.38s"/><line pathLength="1" x1="336" y1="469" x2="232" y2="421" style="transition-delay:1.41s"/><line pathLength="1" x1="336" y1="469" x2="244" y2="570" style="transition-delay:1.44s"/><line pathLength="1" x1="355" y1="613" x2="469" y2="587" style="transition-delay:1.47s"/><line pathLength="1" x1="355" y1="613" x2="244" y2="570" style="transition-delay:1.50s"/><line pathLength="1" x1="738" y1="225" x2="769" y2="104" style="transition-delay:1.53s"/><line pathLength="1" x1="738" y1="225" x2="724" y2="395" style="transition-delay:1.56s"/><line pathLength="1" x1="232" y1="421" x2="244" y2="570" style="transition-delay:1.59s"/><line pathLength="1" x1="588" y1="136" x2="769" y2="104" style="transition-delay:1.62s"/><line pathLength="1" x1="410" y1="346" x2="535" y2="359" style="transition-delay:1.65s"/><line pathLength="1" x1="336" y1="469" x2="410" y2="346" style="transition-delay:1.68s"/><line pathLength="1" x1="786" y1="499" x2="724" y2="395" style="transition-delay:1.71s"/><line pathLength="1" x1="604" y1="474" x2="786" y2="499" style="transition-delay:1.74s"/><line pathLength="1" x1="788" y1="758" x2="567" y2="672" style="transition-delay:1.77s"/><line pathLength="1" x1="444" y1="706" x2="325" y2="763" style="transition-delay:1.80s"/><line pathLength="1" x1="355" y1="613" x2="325" y2="763" style="transition-delay:1.83s"/><line pathLength="1" x1="325" y1="763" x2="168" y2="747" style="transition-delay:1.86s"/><line pathLength="1" x1="168" y1="747" x2="244" y2="570" style="transition-delay:1.89s"/><line pathLength="1" x1="232" y1="421" x2="68" y2="326" style="transition-delay:1.92s"/><circle cx="371" cy="194" r="22" style="transition-delay:0.90s"/><circle cx="444" cy="706" r="22" style="transition-delay:0.94s"/><circle cx="89" cy="114" r="22" style="transition-delay:0.98s"/><circle cx="588" cy="136" r="22" style="transition-delay:1.02s"/><circle cx="99" cy="559" r="22" style="transition-delay:1.06s"/><circle cx="259" cy="78" r="22" style="transition-delay:1.10s"/><circle cx="468" cy="111" r="22" style="transition-delay:1.14s"/><circle cx="604" cy="474" r="22" style="transition-delay:1.18s"/><circle cx="166" cy="268" r="22" style="transition-delay:1.22s"/><circle cx="685" cy="682" r="22" style="transition-delay:1.26s"/><circle cx="336" cy="469" r="22" style="transition-delay:1.30s"/><circle cx="355" cy="613" r="22" style="transition-delay:1.34s"/><circle cx="738" cy="225" r="22" style="transition-delay:1.38s"/><circle cx="232" cy="421" r="22" style="transition-delay:1.42s"/><circle cx="769" cy="104" r="22" style="transition-delay:1.46s"/><circle cx="410" cy="346" r="22" style="transition-delay:1.50s"/><circle cx="786" cy="499" r="22" style="transition-delay:1.54s"/><circle cx="788" cy="758" r="22" style="transition-delay:1.58s"/><circle cx="724" cy="395" r="22" style="transition-delay:1.62s"/><circle cx="325" cy="763" r="22" style="transition-delay:1.66s"/><circle cx="469" cy="587" r="22" style="transition-delay:1.70s"/><circle cx="168" cy="747" r="22" style="transition-delay:1.74s"/><circle cx="567" cy="672" r="22" style="transition-delay:1.78s"/><circle cx="535" cy="359" r="22" style="transition-delay:1.82s"/><circle cx="244" cy="570" r="22" style="transition-delay:1.86s"/><circle cx="68" cy="326" r="22" style="transition-delay:1.90s"/></svg>
+  <p class="num">14/23</p>
 </section>
 
 <!-- · PILARES -->
@@ -319,16 +335,16 @@ body{font-family:var(--texto);color:var(--crema)}
     </svg>
     <div class="col" style="left:70px;transition-delay:0.1s"><div class="fuste"></div><div class="capitel"></div>
       <div class="placa"><p class="d">Presencia</p></div><p class="lema">estar donde se decide</p></div>
-    <div class="sosten e e6" style="left:40px"><span><b>1</b>Asambleas</span><span><b>5</b>Pro democracia</span></div>
+    <div class="sosten e e6" style="left:-70px"><span><b>1</b>Asambleas</span><span><b>5</b>Pro democracia</span></div>
     <div class="col" style="left:480px;transition-delay:0.3s"><div class="fuste"></div><div class="capitel"></div>
       <div class="placa"><p class="d">Información</p></div><p class="lema">decidir sabiendo</p></div>
-    <div class="sosten e e6" style="left:450px"><span><b>2</b>App de profes</span><span><b>4</b>Redes</span></div>
+    <div class="sosten e e6" style="left:410px"><span><b>2</b>App de profes</span><span><b>4</b>Redes</span></div>
     <div class="col" style="left:890px;transition-delay:0.5s"><div class="fuste"></div><div class="capitel"></div>
       <div class="placa"><p class="d">Comunidad</p></div><p class="lema">que nadie se sienta solo</p></div>
-    <div class="sosten e e6" style="left:860px"><span><b>3</b>Espacios para compartir</span></div>
+    <div class="sosten e e6" style="left:820px"><span><b>3</b>Espacios para compartir</span></div>
     <div class="gradas e e2"><i style="width:1260px"></i><i style="width:1300px"></i><i style="width:1340px"></i></div>
   </div>
-  <p class="num">14/22</p>
+  <p class="num">15/23</p>
 </section>
 
 <!-- · PROPUESTA 1: REPRESENTACIÓN PRESENTE -->
@@ -344,7 +360,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <div class="fila"><span class="d">Siguiente</span><span class="check" style="transition-delay:1.2s">✓ ahí estamos</span></div>
   </div>
   <div class="cinta" style="left:1390px;top:174px;transform:rotate(-5deg)"></div>
-  <p class="num">15/22</p>
+  <p class="num">16/23</p>
 </section>
 
 <!-- · PROPUESTA 2: APP DE PROFESORES -->
@@ -375,7 +391,7 @@ body{font-family:var(--texto);color:var(--crema)}
       </div>
     </div>
   </div>
-  <p class="num">16/22</p>
+  <p class="num">17/23</p>
 </section>
 
 <!-- · PROPUESTA 3: ESPACIOS PARA COMPARTIR -->
@@ -384,43 +400,46 @@ body{font-family:var(--texto);color:var(--crema)}
   <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:120px;width:1700px">Que primero conozca a <span class="y">quien ya pasó por lo mismo.</span></h2>
   <div class="semestres e e2">
     <svg viewBox="0 0 1700 300" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
-      <path pathLength="1" class="arco" d="M60 150 Q 830 -170 1600 150" style="transition-delay:.6s"/>
-      <path pathLength="1" class="arco" d="M290 150 Q 830 -60 1370 150" style="transition-delay:.8s"/>
-      <path pathLength="1" class="arco" d="M520 150 Q 830 30 1140 150" style="transition-delay:1s"/>
+      <path pathLength="1" class="arco" d="M60 150 Q 830 -260 1600 150" style="transition-delay:.6s"/>
+      <path pathLength="1" class="arco" d="M290 150 Q 830 -80 1370 150" style="transition-delay:.8s"/>
+      <path pathLength="1" class="arco" d="M520 150 Q 830 60 1140 150" style="transition-delay:1s"/>
     </svg>
-    <span class="sem" style="left:0">1.º</span>
-    <span class="sem" style="left:230px">2.º</span>
-    <span class="sem" style="left:460px">3.º</span>
-    <span class="sem y2" style="left:770px;font-size:40px">…</span>
-    <span class="sem y2" style="left:1080px">7.º</span>
-    <span class="sem y2" style="left:1310px">8.º</span>
-    <span class="sem y2" style="left:1540px;font-size:36px">último</span>
+    <p class="mano e e5" style="position:absolute;left:720px;top:-82px;width:260px;text-align:center;font-size:40px;background:var(--azul);line-height:1.2">consejos</p>
+    <p class="mano e e5" style="position:absolute;left:720px;top:10px;width:260px;text-align:center;font-size:40px;background:var(--azul);line-height:1.2;color:var(--amarillo)">experiencia</p>
+    <p class="mano e e5" style="position:absolute;left:740px;top:80px;width:220px;text-align:center;font-size:38px;background:var(--azul);line-height:1.2">parche</p>
+    <span class="sem" style="left:0">1</span>
+    <span class="sem" style="left:230px">2</span>
+    <span class="sem" style="left:460px">3</span>
+    <span class="sem y2" style="left:770px;font-size:40px !important">…</span>
+    <span class="sem y2" style="left:1080px">7</span>
+    <span class="sem y2" style="left:1310px">8</span>
+    <span class="sem y2" style="left:1540px;font-size:34px !important">último</span>
   </div>
-  <p class="cuerpo e e4" style="position:absolute;left:84px;top:860px;width:1700px;font-size:34px">Más encuentros entre estudiantes de <b>distintos semestres</b>: para conocernos y aprender de los que van adelante.</p>
-  <p class="num">17/22</p>
+  <p class="cuerpo e e4" style="position:absolute;left:84px;top:905px;width:1760px;font-size:30px">Más encuentros entre estudiantes de <b>distintos semestres</b>: para conocernos y aprender de los que van adelante.</p>
+  <p class="num">18/23</p>
 </section>
 
 <!-- · PROPUESTA 4: GESTIÓN DE REDES -->
 <section class="slide" data-nota="Redes. Lo de la izquierda es lo que hoy llega al grupo; lo de la derecha es lo que va a llegar.">
   <p class="prop e e1"><b>4/5</b> <span style="color:var(--crema)">pilar información</span> · gestión de redes</p>
   <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:130px">Menos ruido. <span class="y">Más carrera.</span></h2>
-  <div style="position:absolute;left:84px;top:430px">
+  <div style="position:absolute;left:84px;top:400px">
     <p class="burbuja ruido e e2">Reenviado · reenviado · reenviado</p>
     <p class="burbuja ruido e e2"><span class="tachon">¿alguien sabe si mañana hay clase?</span></p>
     <p class="burbuja ruido e e3"><span class="tachon">cadena de 14 mensajes</span></p>
     <p class="burbuja ruido e e3">🔇 grupo silenciado</p>
   </div>
-  <svg class="e e4" viewBox="0 0 200 200" style="position:absolute;left:760px;top:470px;width:240px">
+  <svg class="e e4" viewBox="0 0 200 200" style="position:absolute;left:800px;top:450px;width:240px">
     <path d="M20 30 H180 L115 110 V170 L85 185 V110 Z" fill="var(--amarillo)"/>
   </svg>
-  <p class="mano e e4" style="position:absolute;left:745px;top:720px;font-size:40px;width:280px;text-align:center">lo filtramos</p>
-  <div style="position:absolute;left:1080px;top:440px">
+  <p class="mano e e4" style="position:absolute;left:780px;top:700px;font-size:44px;width:280px;text-align:center;color:var(--amarillo)">lo filtramos</p>
+  <div style="position:absolute;left:1110px;top:440px">
     <p class="burbuja limpia e e5"><i>Asamblea</i>Lo que se decidió, en corto</p>
     <p class="burbuja limpia e e5"><i>EAFIT</i>Agenda institucional</p>
     <p class="burbuja limpia e e6"><i>Pregrado</i>Redes de la carrera, al día</p>
   </div>
   <p class="cuerpo e e6" style="position:absolute;left:84px;top:880px;width:1700px;font-size:30px">Filtramos lo que llega al grupo, manejamos las redes del pregrado y las conectamos con la <b>agenda institucional de EAFIT</b>.</p>
-  <p class="num">18/22</p>
+  <p class="num">19/23</p>
 </section>
 
 <!-- · PROPUESTA 5: CAMPAÑA PRO DEMOCRACIA -->
@@ -439,7 +458,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <svg class="rayos e e4" viewBox="0 0 300 300" style="position:absolute;left:1640px;top:40px;width:240px;transform:rotate(18deg)">
     <path d="M40 140 L18 60 L58 52 Z"/><path d="M98 104 L96 14 L136 20 Z"/><path d="M160 112 L196 34 L226 58 Z"/><path d="M196 166 L276 140 L282 178 Z"/>
   </svg>
-  <p class="num">19/22</p>
+  <p class="num">20/23</p>
 </section>
 
 <!-- · NO SOMOS -->
@@ -449,7 +468,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e2" style="position:absolute;left:80px;top:330px;font-size:120px">de los <span class="tachon">desparchados</span></p>
   <p class="d e e3" style="position:absolute;left:80px;top:490px;font-size:120px">ni de los que llegaron</p>
   <p class="d e e4" style="position:absolute;left:80px;top:650px;font-size:120px"><span class="tachon">por descarte.</span></p>
-  <p class="num">20/22</p>
+  <p class="num">21/23</p>
 </section>
 
 <!-- · SOMOS -->
@@ -474,7 +493,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <li><b>Carrera de cada uno de los 16</b>: publicación de Instagram de @eskole (rectora de EAFIT), 23 de octubre de 2026, con las fichas de Universidad EAFIT.</li>
     <li><b>Fotos</b>: Grupo Bancolombia, Cambio, Valora Analitik, El Colombiano, El Espectador, La República y Universidad EAFIT. Uso académico.</li>
   </ul>
-  <p class="num">22/22</p>
+  <p class="num">23/23</p>
 </section>
 
 </div>
