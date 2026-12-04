@@ -79,6 +79,58 @@ body{font-family:var(--texto);color:var(--crema)}
 .lider h3{font-family:var(--display);font-weight:400;font-synthesis:none;text-transform:uppercase;font-size:34px;line-height:1;color:var(--crema);margin-top:14px}
 .lider p{font:600 20px/1.3 var(--texto);color:#DDE5FA;margin-top:8px}
 
+/* propuestas */
+.prop{position:absolute;left:80px;top:96px;font-family:var(--mano);font-size:46px;color:var(--amarillo)}
+.prop b{font-family:var(--display);font-weight:400;font-size:.9em;color:var(--crema);margin-right:10px}
+.check{font-family:var(--mano);color:var(--rojo);font-size:56px;line-height:1}
+.fila{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed rgba(27,27,27,.25);padding:14px 0}
+.fila .d{color:var(--tinta);font-size:52px}
+.fila .check{opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .3s ease,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.activa .fila .check,.estatico .fila .check{opacity:1;transform:none}
+.cel{position:absolute;width:470px;height:900px;border-radius:64px;background:var(--tinta);padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.cel .pant{width:100%;height:100%;border-radius:48px;background:var(--crema);overflow:hidden;padding:64px 26px 26px;color:var(--tinta);position:relative}
+.cel .pant::before{content:"";position:absolute;top:18px;left:50%;width:120px;height:30px;border-radius:20px;background:var(--tinta);transform:translateX(-50%)}
+.tarj{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 6px 16px rgba(27,27,27,.1);margin-top:18px}
+.tarj h4{font:800 25px/1.15 var(--texto)}
+.tarj .meta{font:600 18px var(--texto);color:#5b6377;margin-top:6px}
+.tarj .meta i{font-style:normal;background:var(--amarillo);color:var(--tinta);padding:2px 8px;border-radius:6px;font-weight:800}
+.tarj q{display:block;font:500 20px/1.35 var(--texto);margin-top:10px}
+.estrellas{color:#E0A800;font-size:24px;letter-spacing:2px;margin-top:6px}
+.sello{position:absolute;font:800 18px var(--texto);text-transform:uppercase;color:var(--rojo);border:3px solid var(--rojo);border-radius:8px;padding:5px 10px;transform:rotate(-8deg);background:rgba(255,255,255,.85)}
+.burbuja{border-radius:22px;padding:16px 24px;font:600 24px/1.3 var(--texto);margin-bottom:14px;width:fit-content;max-width:540px}
+.burbuja.ruido{background:rgba(251,243,220,.14);color:rgba(251,243,220,.55)}
+.burbuja.limpia{background:var(--crema);color:var(--tinta);display:flex;gap:14px;align-items:center}
+.burbuja.limpia i{font-style:normal;background:var(--amarillo);border-radius:8px;padding:2px 10px;font-weight:800;font-size:20px}
+.casilla{display:flex;align-items:center;gap:30px;padding:18px 0}
+.casilla .box{width:84px;height:84px;border:5px solid var(--tinta);border-radius:6px;position:relative;flex:none}
+.casilla .box::after{content:"✕";position:absolute;inset:-26px 0 0 -6px;font-family:var(--mano);font-size:120px;line-height:1;color:var(--rojo);opacity:0;transform:scale(1.6);transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.casilla:nth-of-type(1) .box::after{transition-delay:.7s}.casilla:nth-of-type(2) .box::after{transition-delay:1s}.casilla:nth-of-type(3) .box::after{transition-delay:1.3s}
+.activa .casilla .box::after,.estatico .casilla .box::after{opacity:1;transform:none}
+.casilla .d{color:var(--tinta);font-size:72px}
+.semestres{position:absolute;left:110px;top:560px;width:1700px;height:300px}
+.sem{position:absolute;top:150px;width:120px;height:120px;border-radius:50%;background:var(--crema);color:var(--azul);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:52px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.sem.y2{background:var(--amarillo);color:var(--tinta)}
+.arco{fill:none;stroke:var(--amarillo);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1)}
+.activa .arco,.estatico .arco{stroke-dashoffset:0}
+
+/* pilares: templo */
+.templo{position:absolute;left:330px;top:150px;width:1260px;height:880px}
+.frontis{position:absolute;left:0;top:0;width:1260px;height:250px;transform:translateY(-140px);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1) 1.3s,opacity .3s ease 1.3s}
+.activa .frontis,.estatico .frontis{transform:none;opacity:1}
+.col{position:absolute;top:262px;width:300px;height:500px;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.activa .col,.estatico .col{transform:none}
+.col .capitel{position:absolute;left:-30px;top:0;width:360px;height:46px;background:var(--crema);box-shadow:inset 0 -8px 0 rgba(52,86,181,.18)}
+.col .fuste{position:absolute;left:0;top:46px;width:300px;height:454px;background:repeating-linear-gradient(90deg,var(--crema) 0 34px,#EDE2C3 34px 40px)}
+.col .placa{position:absolute;left:-22px;right:-22px;top:120px;background:var(--amarillo);padding:16px 0 12px;text-align:center;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.col .placa .d{color:var(--tinta);font-size:64px}
+.col .lema{position:absolute;left:24px;right:24px;top:300px;text-align:center;font-family:var(--mano);font-size:42px;line-height:1.05;color:var(--azul)}
+.gradas{position:absolute;left:-40px;top:762px;width:1340px}
+.gradas i{display:block;height:24px;margin:0 auto;background:var(--crema)}
+.gradas i+i{margin-top:4px}
+.sosten{position:absolute;top:840px;width:360px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sosten span{font:800 19px var(--texto);background:var(--azul-osc);color:var(--crema);border:2px solid rgba(251,243,220,.4);padding:5px 12px;border-radius:30px}
+.sosten span b{color:var(--amarillo);margin-right:6px}
+
 #ayuda{position:fixed;z-index:9;right:16px;bottom:12px;font:500 13px var(--texto);color:rgba(251,243,220,.45)}
 @media print{#ayuda{display:none}}
 </style>
@@ -87,7 +139,7 @@ body{font-family:var(--texto);color:var(--crema)}
 <div id="escenario">
 
 <!-- · PORTADA -->
-<section class="slide" data-nota="Presentarme. Nombre, semestre, y que vengo a hablar de nuestra carrera.">
+<section class="slide" data-nota="Presentarnos: Emmanuel y Sara. Nombres, semestre, y que venimos a hablar de nuestra carrera.">
   <div style="position:absolute;right:0;top:0;width:607px;height:1080px;overflow:hidden">
     <img src="img/campus-eafit-aerea.jpg" alt="Vista aérea del campus de EAFIT con la biblioteca al centro" style="width:100%;height:100%;object-fit:cover">
     <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(52,86,181,.35),transparent 30%)"></div>
@@ -97,7 +149,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </svg>
   <p class="mano e e1" style="position:absolute;left:80px;top:150px;font-size:46px;color:var(--amarillo)">Administración de Negocios · EAFIT</p>
   <h1 class="d e e2" style="position:absolute;left:80px;top:240px;font-size:168px;width:1080px">La carrera<br>que va a<br><span class="y">dirigir el futuro</span></h1>
-  <p class="firma e e5">Emmanuel Ortiz Serna &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Representación estudiantil 2027</span></p>
+  <p class="firma e e5">Emmanuel Ortiz Serna <span class="y">&amp;</span> Sara &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Representación estudiantil 2027</span></p>
   </section>
 
 <!-- · MERCO -->
@@ -110,7 +162,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </div>
   <div class="cinta" style="left:1390px;top:62px;transform:rotate(-6deg)"></div>
   <p class="credito" style="right:24px;bottom:16px">Gráfico: La República</p>
-  <p class="num">2/16</p>
+  <p class="num">2/22</p>
 </section>
 
 <!-- · EL NÚMERO 1 -->
@@ -123,7 +175,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d y e e4" style="position:absolute;left:76px;top:590px;font-size:230px;line-height:.9">10.000</p>
   <p class="mano e e5" style="position:absolute;left:90px;top:810px;font-size:52px">puntos. puntaje perfecto.</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: Grupo Bancolombia</p>
-  <p class="num">3/16</p>
+  <p class="num">3/22</p>
 </section>
 
 <!-- · PREGUNTA -->
@@ -132,7 +184,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <path d="M40 140 L18 60 L58 52 Z"/><path d="M98 104 L96 14 L136 20 Z"/><path d="M160 112 L196 34 L226 58 Z"/><path d="M196 166 L276 140 L282 178 Z"/>
   </svg>
   <h2 class="d e e1" style="position:absolute;left:80px;top:300px;font-size:250px">¿Saben qué<br><span class="y">estudió?</span></h2>
-  <p class="num">4/16</p>
+  <p class="num">4/22</p>
 </section>
 
 <!-- · LA RESPUESTA -->
@@ -142,7 +194,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <h2 class="d y e e2" style="position:absolute;left:80px;top:530px;font-size:150px">Aquí, en EAFIT.</h2>
   <p class="mano e e3" style="position:absolute;left:90px;top:740px;font-size:50px">(después hizo un MBA en Babson College)</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: Cambio</p>
-  <p class="num">5/16</p>
+  <p class="num">5/22</p>
 </section>
 
 <!-- · 16 DE 100 -->
@@ -157,7 +209,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </div>
   <div class="grilla" id="grilla100" style="left:1000px;top:100px"></div>
   <p class="credito" style="right:24px;bottom:16px">Fotos: Universidad EAFIT</p>
-  <p class="num">6/16</p>
+  <p class="num">6/22</p>
 </section>
 
 <!-- · LA RECTORA -->
@@ -169,7 +221,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e4" style="position:absolute;left:84px;top:640px;font-size:60px;width:820px">También <span class="y">administradora<br>de negocios</span> de EAFIT.</p>
   <p class="cuerpo e e5" style="position:absolute;left:84px;top:840px">Puesto <b>24</b> en Merco Líderes 2026.</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: El Espectador</p>
-  <p class="num">7/16</p>
+  <p class="num">7/22</p>
 </section>
 
 <!-- · LOS 7 -->
@@ -189,7 +241,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <div class="lider  e e5"><div class="marco"><img src="img/busto-velez.png" alt="Juan Camilo Vélez"></div><span class="pu">Puesto 90</span><h3>Juan Camilo Vélez</h3><p>Sufi</p></div>
   </div>
   <p class="credito" style="right:24px;bottom:16px">Fotos: Grupo Bancolombia, Valora Analitik, El Colombiano, El Espectador, La República, Universidad EAFIT</p>
-  <p class="num">8/16</p>
+  <p class="num">8/22</p>
 </section>
 
 <!-- · NO ES CASUALIDAD -->
@@ -199,7 +251,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e3" style="position:absolute;left:80px;top:460px;font-size:80px">de personas…</p>
   <h2 class="d y e e4" style="position:absolute;left:80px;top:640px;font-size:180px">Eso no es casualidad.</h2>
   <p class="credito" style="right:24px;bottom:16px">Población: proyección DANE</p>
-  <p class="num">9/16</p>
+  <p class="num">9/22</p>
 </section>
 
 <!-- · EL MITO -->
@@ -213,14 +265,14 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d" style="color:var(--tinta);font-size:96px">"La que se escoge por descarte."</p>
   </div>
   <div class="cinta" style="left:1560px;top:568px;transform:rotate(9deg)"></div>
-  <p class="num">10/16</p>
+  <p class="num">10/22</p>
 </section>
 
 <!-- · LA PREGUNTA INCÓMODA -->
 <section class="slide" data-nota="Entonces… pregunta directa. Sin sarcasmo.">
   <p class="mano e e1" style="position:absolute;left:80px;top:290px;font-size:56px;color:var(--amarillo)">entonces…</p>
   <h2 class="d e e2" style="position:absolute;left:80px;top:380px;font-size:136px;width:1600px">¿Por qué los que dicen eso <span class="y">no están en esa lista?</span></h2>
-  <p class="num">11/16</p>
+  <p class="num">11/22</p>
 </section>
 
 <!-- · EL SENTIDO -->
@@ -232,11 +284,11 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d e e4" style="font-size:118px;margin-top:20px">Liderar <span class="y">las transformaciones</span></p>
   </div>
   <p class="mano e e5" style="position:absolute;left:90px;top:840px;font-size:56px">de las organizaciones del país.</p>
-  <p class="num">12/16</p>
+  <p class="num">12/22</p>
 </section>
 
 <!-- · LA EXIGENCIA -->
-<section class="slide" data-nota="Punto delicado: hablar en positivo. Primer nivel, no 'profes malos'. Si gano, voy a trabajar con la facultad.">
+<section class="slide" data-nota="Punto delicado: hablar en positivo. Primer nivel, no 'profes malos'. Si ganamos, vamos a trabajar con la facultad.">
   <h2 class="d e e1" style="position:absolute;left:80px;top:130px;font-size:110px;width:1700px">Si queremos llegar allá, <span class="y">necesitamos ser los mejores.</span></h2>
   <p class="mano e e2" style="position:absolute;left:90px;top:420px;font-size:54px">y para eso merecemos estar bien representados:</p>
   <div class="papel e e3" style="left:110px;top:560px;width:780px;height:330px;transform:rotate(-1.5deg);padding:56px 60px">
@@ -249,7 +301,145 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d" style="color:var(--tinta);font-size:72px;margin-top:10px">Una formación a la altura de lo que vamos a liderar</p>
   </div>
   <div class="cinta" style="left:1560px;top:560px;transform:rotate(8deg)"></div>
-  <p class="num">13/16</p>
+  <p class="num">13/22</p>
+</section>
+
+<!-- · PILARES -->
+<section class="slide" data-nota="Antes de las propuestas, el marco. Tres pilares. Señalar cada columna y lo que sostiene: la carrera. Abajo están las propuestas que salen de cada una.">
+  <img class="e e1" src="img/circulo-halftone.png" alt="" style="position:absolute;left:560px;top:120px;width:800px;opacity:.9">
+  <p class="mano e e1" style="position:absolute;left:80px;top:60px;font-size:48px;color:var(--amarillo)">nuestra campaña se sostiene en</p>
+  <p class="d e e1" style="position:absolute;left:80px;top:120px;font-size:96px">3 pilares</p>
+  <div class="templo">
+    <svg class="frontis" viewBox="0 0 1260 250" aria-hidden="true">
+      <polygon points="630,18 1240,178 20,178" fill="var(--crema)"/>
+      <polygon points="630,58 1150,170 110,170" fill="var(--azul-osc)"/>
+      <rect x="0" y="186" width="1260" height="56" fill="var(--crema)"/>
+      <text x="630" y="160" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="40" fill="var(--amarillo)" letter-spacing="3">ADMINISTRACIÓN DE NEGOCIOS</text>
+      <text x="630" y="228" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="800" font-size="28" fill="var(--azul)" letter-spacing="6">LA CARRERA QUE VA A DIRIGIR EL FUTURO</text>
+    </svg>
+    <div class="col" style="left:70px;transition-delay:0.1s"><div class="fuste"></div><div class="capitel"></div>
+      <div class="placa"><p class="d">Presencia</p></div><p class="lema">estar donde se decide</p></div>
+    <div class="sosten e e6" style="left:40px"><span><b>1</b>Asambleas</span><span><b>5</b>Pro democracia</span></div>
+    <div class="col" style="left:480px;transition-delay:0.3s"><div class="fuste"></div><div class="capitel"></div>
+      <div class="placa"><p class="d">Información</p></div><p class="lema">decidir sabiendo</p></div>
+    <div class="sosten e e6" style="left:450px"><span><b>2</b>App de profes</span><span><b>4</b>Redes</span></div>
+    <div class="col" style="left:890px;transition-delay:0.5s"><div class="fuste"></div><div class="capitel"></div>
+      <div class="placa"><p class="d">Comunidad</p></div><p class="lema">que nadie se sienta solo</p></div>
+    <div class="sosten e e6" style="left:860px"><span><b>3</b>Espacios para compartir</span></div>
+    <div class="gradas e e2"><i style="width:1260px"></i><i style="width:1300px"></i><i style="width:1340px"></i></div>
+  </div>
+  <p class="num">14/22</p>
+</section>
+
+<!-- · PROPUESTA 1: REPRESENTACIÓN PRESENTE -->
+<section class="slide" data-nota="Así lo vamos a hacer. Primera: estar. Señalar las palomitas: ir y contar, las dos cosas.">
+  <p class="prop e e1"><b>1/5</b> <span style="color:var(--crema)">pilar presencia</span> · así lo vamos a hacer</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:126px;width:1000px">Si estamos para representar, <span class="y">tenemos que estar.</span></h2>
+  <p class="cuerpo e e3" style="position:absolute;left:84px;top:740px;width:860px;font-size:34px">Vamos a <b>todas las asambleas</b>. Y después les contamos <b>qué se decidió</b>.</p>
+  <div class="papel e e2" style="left:1130px;top:200px;width:690px;height:620px;transform:rotate(2deg);padding:70px 64px">
+    <p class="mano" style="color:var(--azul);font-size:46px">representación presente</p>
+    <div class="fila" style="margin-top:22px"><span class="d">Asamblea</span><span class="check" style="transition-delay:.6s">✓ fuimos</span></div>
+    <div class="fila"><span class="d">Decisiones</span><span class="check" style="transition-delay:.8s">✓ anotadas</span></div>
+    <div class="fila"><span class="d">Les contamos</span><span class="check" style="transition-delay:1s">✓ a todos</span></div>
+    <div class="fila"><span class="d">Siguiente</span><span class="check" style="transition-delay:1.2s">✓ ahí estamos</span></div>
+  </div>
+  <div class="cinta" style="left:1390px;top:174px;transform:rotate(-5deg)"></div>
+  <p class="num">15/22</p>
+</section>
+
+<!-- · PROPUESTA 2: APP DE PROFESORES -->
+<section class="slide" data-nota="La app. Recalcar dos cosas: dice en qué semestre la vio, y se opina de la clase, no de la persona. Señalar el comentario tachado.">
+  <p class="prop e e1"><b>2/5</b> <span style="color:var(--crema)">pilar información</span> · para matricular informados</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:120px;width:1050px">Una app de <span class="y">recomendaciones de profesores.</span></h2>
+  <p class="cuerpo e e3" style="position:absolute;left:84px;top:600px;width:880px;font-size:34px">Cada estudiante dice <b>en qué semestre vio la materia</b> y opina sobre <b>la clase</b>.</p>
+  <p class="mano e e4" style="position:absolute;left:90px;top:780px;font-size:56px">opiniones sí. ataques personales, no.</p>
+  <div class="cel e e2" style="height:780px;left:1290px;top:150px;transform:rotate(3deg)">
+    <div class="pant">
+      <p style="font:800 30px var(--texto)">Recomendaciones</p>
+      <p style="font:600 19px var(--texto);color:#5b6377;margin-top:4px">Administración de Negocios · EAFIT</p>
+      <div class="tarj">
+        <h4>Contabilidad financiera</h4>
+        <p class="meta">visto en <i>2026-1</i></p>
+        <p class="estrellas">★★★★☆</p>
+        <q>Exigente, pero explica con casos reales. Los talleres valen la pena.</q>
+      </div>
+      <div class="tarj">
+        <h4>Microeconomía</h4>
+        <p class="meta">visto en <i>2025-2</i></p>
+        <p class="estrellas">★★★★★</p>
+        <q>Llegar con la lectura hecha. Los parciales salen de ahí.</q>
+      </div>
+      <div class="tarj" style="position:relative">
+        <q style="margin-top:0"><span class="tachon">“Ese profe es un…”</span></q>
+        <span class="sello" style="right:14px;bottom:-14px">no se publica</span>
+      </div>
+    </div>
+  </div>
+  <p class="num">16/22</p>
+</section>
+
+<!-- · PROPUESTA 3: ESPACIOS PARA COMPARTIR -->
+<section class="slide" data-nota="Encuentros entre semestres. Los arcos son eso: el de primero hablando con el que ya pasó por lo mismo.">
+  <p class="prop e e1"><b>3/5</b> <span style="color:var(--crema)">pilar comunidad</span> · espacios para compartir</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:120px;width:1700px">Que primero conozca a <span class="y">quien ya pasó por lo mismo.</span></h2>
+  <div class="semestres e e2">
+    <svg viewBox="0 0 1700 300" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+      <path pathLength="1" class="arco" d="M60 150 Q 830 -170 1600 150" style="transition-delay:.6s"/>
+      <path pathLength="1" class="arco" d="M290 150 Q 830 -60 1370 150" style="transition-delay:.8s"/>
+      <path pathLength="1" class="arco" d="M520 150 Q 830 30 1140 150" style="transition-delay:1s"/>
+    </svg>
+    <span class="sem" style="left:0">1.º</span>
+    <span class="sem" style="left:230px">2.º</span>
+    <span class="sem" style="left:460px">3.º</span>
+    <span class="sem y2" style="left:770px;font-size:40px">…</span>
+    <span class="sem y2" style="left:1080px">7.º</span>
+    <span class="sem y2" style="left:1310px">8.º</span>
+    <span class="sem y2" style="left:1540px;font-size:36px">último</span>
+  </div>
+  <p class="cuerpo e e4" style="position:absolute;left:84px;top:860px;width:1700px;font-size:34px">Más encuentros entre estudiantes de <b>distintos semestres</b>: para conocernos y aprender de los que van adelante.</p>
+  <p class="num">17/22</p>
+</section>
+
+<!-- · PROPUESTA 4: GESTIÓN DE REDES -->
+<section class="slide" data-nota="Redes. Lo de la izquierda es lo que hoy llega al grupo; lo de la derecha es lo que va a llegar.">
+  <p class="prop e e1"><b>4/5</b> <span style="color:var(--crema)">pilar información</span> · gestión de redes</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:130px">Menos ruido. <span class="y">Más carrera.</span></h2>
+  <div style="position:absolute;left:84px;top:430px">
+    <p class="burbuja ruido e e2">Reenviado · reenviado · reenviado</p>
+    <p class="burbuja ruido e e2"><span class="tachon">¿alguien sabe si mañana hay clase?</span></p>
+    <p class="burbuja ruido e e3"><span class="tachon">cadena de 14 mensajes</span></p>
+    <p class="burbuja ruido e e3">🔇 grupo silenciado</p>
+  </div>
+  <svg class="e e4" viewBox="0 0 200 200" style="position:absolute;left:760px;top:470px;width:240px">
+    <path d="M20 30 H180 L115 110 V170 L85 185 V110 Z" fill="var(--amarillo)"/>
+  </svg>
+  <p class="mano e e4" style="position:absolute;left:745px;top:720px;font-size:40px;width:280px;text-align:center">lo filtramos</p>
+  <div style="position:absolute;left:1080px;top:440px">
+    <p class="burbuja limpia e e5"><i>Asamblea</i>Lo que se decidió, en corto</p>
+    <p class="burbuja limpia e e5"><i>EAFIT</i>Agenda institucional</p>
+    <p class="burbuja limpia e e6"><i>Pregrado</i>Redes de la carrera, al día</p>
+  </div>
+  <p class="cuerpo e e6" style="position:absolute;left:84px;top:880px;width:1700px;font-size:30px">Filtramos lo que llega al grupo, manejamos las redes del pregrado y las conectamos con la <b>agenda institucional de EAFIT</b>.</p>
+  <p class="num">18/22</p>
+</section>
+
+<!-- · PROPUESTA 5: CAMPAÑA PRO DEMOCRACIA -->
+<section class="slide" data-nota="Última propuesta, y es una invitación: votar y participar. Aquí se pide el voto sin pedirlo.">
+  <p class="prop e e1"><b>5/5</b> <span style="color:var(--crema)">pilar presencia</span> · campaña pro democracia</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:110px;width:960px">Una representación fuerte empieza con <span class="y">estudiantes que se hacen escuchar.</span></h2>
+  <p class="mano e e5" style="position:absolute;left:90px;top:860px;font-size:54px">los vamos a motivar a votar y a participar.</p>
+  <div class="papel e e2" style="left:1150px;top:180px;width:660px;height:700px;transform:rotate(-2deg);padding:64px 70px">
+    <p class="mano" style="color:var(--azul);font-size:44px">tarjetón</p>
+    <p class="d" style="color:var(--tinta);font-size:44px;margin:6px 0 26px">Marque con una X</p>
+    <div class="casilla"><span class="box"></span><span class="d">Votar</span></div>
+    <div class="casilla"><span class="box"></span><span class="d">Participar</span></div>
+    <div class="casilla"><span class="box"></span><span class="d">Hacerse<br>escuchar</span></div>
+  </div>
+  <div class="cinta" style="left:1180px;top:158px;transform:rotate(-12deg)"></div>
+  <svg class="rayos e e4" viewBox="0 0 300 300" style="position:absolute;left:1640px;top:40px;width:240px;transform:rotate(18deg)">
+    <path d="M40 140 L18 60 L58 52 Z"/><path d="M98 104 L96 14 L136 20 Z"/><path d="M160 112 L196 34 L226 58 Z"/><path d="M196 166 L276 140 L282 178 Z"/>
+  </svg>
+  <p class="num">19/22</p>
 </section>
 
 <!-- · NO SOMOS -->
@@ -259,17 +449,17 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e2" style="position:absolute;left:80px;top:330px;font-size:120px">de los <span class="tachon">desparchados</span></p>
   <p class="d e e3" style="position:absolute;left:80px;top:490px;font-size:120px">ni de los que llegaron</p>
   <p class="d e e4" style="position:absolute;left:80px;top:650px;font-size:120px"><span class="tachon">por descarte.</span></p>
-  <p class="num">14/16</p>
+  <p class="num">20/22</p>
 </section>
 
 <!-- · SOMOS -->
-<section class="slide" data-nota="Remate. Pausa antes de 'por eso quiero ser su representante'.">
+<section class="slide" data-nota="Remate. Pausa antes de 'por eso queremos ser sus representantes'.">
   <svg class="rayos e e3" viewBox="0 0 300 300" style="position:absolute;left:1420px;top:80px;width:360px;transform:rotate(10deg)">
     <path d="M40 140 L18 60 L58 52 Z"/><path d="M98 104 L96 14 L136 20 Z"/><path d="M160 112 L196 34 L226 58 Z"/><path d="M196 166 L276 140 L282 178 Z"/>
   </svg>
   <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:160px;width:1500px">Somos la carrera<br>que va a <span class="y">dirigir<br>el futuro.</span></h2>
-  <p class="mano e e4" style="position:absolute;left:90px;top:760px;font-size:62px;color:var(--amarillo)">por eso quiero ser su representante.</p>
-  <p class="firma e e5">Emmanuel Ortiz Serna &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Administración de Negocios · EAFIT</span></p>
+  <p class="mano e e4" style="position:absolute;left:90px;top:760px;font-size:62px;color:var(--amarillo)">por eso queremos ser sus representantes.</p>
+  <p class="firma e e5">Emmanuel Ortiz Serna <span class="y">&amp;</span> Sara &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Administración de Negocios · EAFIT</span></p>
 </section>
 
 <!-- · FUENTES -->
@@ -284,7 +474,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <li><b>Carrera de cada uno de los 16</b>: publicación de Instagram de @eskole (rectora de EAFIT), 23 de octubre de 2026, con las fichas de Universidad EAFIT.</li>
     <li><b>Fotos</b>: Grupo Bancolombia, Cambio, Valora Analitik, El Colombiano, El Espectador, La República y Universidad EAFIT. Uso académico.</li>
   </ul>
-  <p class="num">16/16</p>
+  <p class="num">22/22</p>
 </section>
 
 </div>
