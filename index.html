@@ -161,6 +161,252 @@ body{font-family:var(--texto);color:var(--crema)}
 
 #ayuda{position:fixed;z-index:9;right:16px;bottom:12px;font:500 13px var(--texto);color:rgba(251,243,220,.45)}
 @media print{#ayuda{display:none}}
+/* v3 · EAFIT lleno de campus */
+.eafit{position:absolute;left:60px;top:170px;font-family:var(--display);font-weight:400;font-synthesis:none;font-size:520px;line-height:.9;letter-spacing:.24em;
+  background:url(img/campus-eafit-aerea.jpg) 50% 50%/105% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:4px var(--amarillo);filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.activa .eafit{animation:campus 9s ease-out both}
+@keyframes campus{from{background-size:125% auto}to{background-size:105% auto}}
+/* v3 · índice de propuestas */
+.indice{position:absolute;left:80px;top:760px;width:1760px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;list-style:none}
+.indice li{background:var(--crema);color:var(--tinta);font:800 36px/1.15 var(--texto);padding:26px 26px 24px;border-radius:6px;box-shadow:0 14px 28px rgba(0,0,0,.25);min-height:170px}
+.indice li b{display:block;font-family:var(--display);font-weight:400;font-size:64px;line-height:1;color:var(--azul);margin-bottom:10px}
+.indice li:nth-child(odd){transform:rotate(-1.5deg)}.indice li:nth-child(even){transform:rotate(1.2deg)}
+/* v3 · celular con el grupo */
+.cel{position:absolute;left:1180px;top:110px;width:600px;height:900px;background:#0B141A;border:14px solid #111;border-radius:56px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.45);transform:rotate(2deg)}
+.cel-cab{height:110px;background:#1F2C34;display:flex;align-items:center;gap:18px;padding:30px 26px 0;color:#E9EDEF;font-family:'Inter',sans-serif}
+.cel-cab i{width:56px;height:56px;border-radius:50%;background:var(--amarillo);flex:none}
+.cel-cab b{display:block;font-size:26px}.cel-cab span{font-size:18px;color:#8696A0}
+.cel-chat{padding:26px 22px;display:flex;flex-direction:column;gap:18px}
+.msj{max-width:86%;background:#202C33;color:#E9EDEF;font:500 23px/1.35 'Inter',sans-serif;padding:12px 18px 14px;border-radius:0 16px 16px 16px}
+.msj em{display:block;font-style:normal;font-weight:700;font-size:19px;color:#53BDEB;margin-bottom:4px}
+.msj.repre{align-self:flex-end;background:#005C4B;border-radius:16px 0 16px 16px}
+.msj.repre em{color:var(--amarillo)}
+.msj.evento{align-self:center;max-width:94%;background:var(--crema);color:var(--tinta);text-align:center;border-radius:14px;padding:16px 22px}
+.msj.evento span{display:block;font-weight:800;font-size:18px;color:var(--azul);text-transform:uppercase;letter-spacing:.06em}
+.msj.evento b{display:block;font-family:var(--display);font-weight:400;font-size:40px;text-transform:uppercase;line-height:1.05;margin:4px 0}
+/* v3 · lista con marcas */
+.lista{list-style:none;display:flex;flex-direction:column;gap:22px}
+.lista li{font:500 32px/1.35 var(--texto);color:#DDE5FA;padding-left:58px;position:relative}
+.lista li::before{content:"✓";position:absolute;left:0;top:-6px;font-family:var(--mano);font-size:50px;color:var(--amarillo)}
+.lista li b{font-weight:800;color:var(--crema)}
+.web .ficha .si{color:#0B7A3E}.web .ficha .no{color:#C0262D}
+@media (prefers-reduced-motion:reduce){.activa .eafit{animation:none}}
+/* v3 · pared de marcas */
+.pared-g{position:absolute;left:80px;top:300px;width:1760px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;list-style:none}
+.pared-g li{position:relative;height:120px;background:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 18px;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s ease,box-shadow .6s ease;transition-delay:calc(var(--k)*15ms)}
+.pared-g img{max-width:86%;max-height:62px;object-fit:contain}
+.pared-g li.osc{background:#111}
+.pared-g li.osc small{color:#ccc}
+.pared-g b{font-family:var(--display);font-weight:400;font-size:36px;line-height:1;text-transform:uppercase;color:var(--azul-osc);text-align:center}
+.pared-g small{font:600 16px/1.2 var(--texto);color:#555;max-height:0;opacity:0;overflow:hidden;transition:opacity .4s ease .3s,max-height .4s ease .3s}
+.tg{position:absolute;top:-12px;left:12px;font:800 15px/1 var(--texto);font-style:normal;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:20px;opacity:0;transform:translateY(6px);transition:opacity .4s ease .35s,transform .4s ease .35s}
+.tg.tf{background:var(--amarillo);color:var(--tinta)}
+.tg.tp{background:var(--azul-osc);color:var(--crema)}
+.activa .pared-g li{animation:sube .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--k)*30ms)}
+@keyframes sube{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.pared-t1{transition:opacity .4s ease}
+.pared-t2{opacity:0;transform:translateY(20px);transition:opacity .5s ease .2s,transform .5s ease .2s}
+.pared-cuenta{position:absolute;left:84px;top:232px;display:flex;gap:28px;font:800 26px/1 var(--texto);text-transform:uppercase;letter-spacing:.04em;opacity:0;transition:opacity .5s ease .4s}
+.pared-cuenta span{padding:8px 14px;border-radius:20px}
+.pared-cuenta .tf{background:var(--amarillo);color:var(--tinta)}
+.pared-cuenta .tp{background:var(--azul-osc);color:var(--crema);box-shadow:inset 0 0 0 2px rgba(251,243,220,.4)}
+.pared.paso2 .pared-t1{opacity:0}
+.pared.paso2 .pared-t2,.pared.paso2 .pared-cuenta{opacity:1;transform:none}
+.pared.paso2 .pared-g li{animation:none}
+.pared.paso2 .pared-g li.no{opacity:.1;filter:grayscale(1);transform:scale(.9)}
+.pared.paso2 .pared-g li.ad{transform:none;box-shadow:0 0 0 5px var(--amarillo),0 16px 30px rgba(0,0,0,.3)}
+.pared.paso2 .pared-g li.ad small{max-height:40px;opacity:1}
+.pared.paso2 .tg{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.activa .pared-g li{animation:none}.pared-g li,.pared-t2,.tg,.pared-cuenta,.pared-g small{transition:none}}
+/* v3 · marcas en la 14 */
+.marcas-d{position:absolute;left:84px;top:846px;width:1010px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-family:var(--display);font-size:40px;line-height:1.1;text-transform:uppercase;color:var(--crema)}
+.marcas-d span{flex-basis:100%;font-family:var(--mano);text-transform:none;font-size:40px;color:var(--amarillo)}
+.marcas-d i{font-style:normal;color:var(--amarillo)}
+/* v3 · fichas de datos (secundarias) */
+.fd-halo{position:absolute;width:380px;opacity:.9;pointer-events:none}
+.ficha-d{position:absolute;left:1190px;width:600px;background:var(--crema);color:var(--tinta);border-radius:8px;padding:34px 40px 32px;box-shadow:0 22px 44px rgba(0,0,0,.3)}
+.fd-et{font-family:var(--mano);font-size:40px;line-height:1;color:var(--rojo);margin-bottom:16px}
+.fd-marca{font-family:var(--display);font-weight:400;font-size:120px;line-height:.95;text-transform:uppercase;color:var(--azul)}
+.fd-n{font:500 30px/1.35 var(--texto);margin-top:14px;text-wrap:pretty}
+.fd-n b{font-weight:800;color:var(--azul-osc)}
+.fd-q{font:500 22px/1.4 var(--texto);color:#555;margin-top:16px;padding-top:14px;border-top:2px solid rgba(0,0,0,.12)}
+.fd-q b{font-weight:800;color:var(--tinta)}
+.dato{position:absolute;width:640px;text-align:center}
+.dato-c{position:relative;margin:0 auto}
+.dato-c .halo{position:absolute;inset:0;width:100%;height:100%}
+.dato-n{position:absolute;inset:16%;border-radius:50%;background:var(--amarillo);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);font-weight:400;font-size:118px;line-height:.95;color:var(--azul-osc);text-transform:uppercase;box-shadow:0 0 0 10px var(--crema)}
+.dato-n small{font-size:34px;line-height:1.1;margin-top:6px;color:var(--tinta)}
+.dato-t{font:500 29px/1.4 var(--texto);color:#DDE5FA;margin-top:26px;text-wrap:balance}
+.dato-t b{font-weight:800;color:var(--crema)}
+.eafit-caras{position:absolute;left:80px;top:150px;width:1760px;height:470px;overflow:visible;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.eafit-caras .borde{fill:none;stroke:var(--amarillo);stroke-width:5}
+.tesela{opacity:0;transition:opacity .35s ease}
+.activa .tesela,.estatico .tesela{opacity:1}
+.voz{position:absolute;font:700 26px var(--texto);color:rgba(251,243,220,.75);background:rgba(42,71,156,.9);border:2px solid rgba(251,243,220,.25);padding:10px 20px;border-radius:22px 22px 22px 4px;opacity:0;transform:scale(.7);transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.activa .voz,.estatico .voz{opacity:1;transform:none}
+.activa .voz{animation:apagar 1s ease 2.6s forwards}
+@keyframes apagar{to{opacity:.32}}
+.nota-cae{transform:rotate(-2deg)}
+.activa .nota-cae{animation:cae 1.1s cubic-bezier(.5,0,.75,0) 2.4s forwards}
+@keyframes cae{to{transform:translate(40px,90px) rotate(-14deg) scale(.86);opacity:.35;filter:grayscale(1)}}
+@media (prefers-reduced-motion:reduce){.tesela,.voz{transition:none}.activa .voz,.activa .nota-cae{animation:none}}
+/* 16 parlante */
+.parlante{position:absolute;left:1180px;top:200px;width:600px;height:600px}
+.parlante svg{width:600px;height:600px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+.onda{fill:none;stroke:var(--azul);stroke-width:26;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease}
+.activa .onda,.estatico .onda{stroke-dashoffset:0}
+.mute{stroke:var(--rojo);stroke-width:34;stroke-linecap:round;transform-origin:120px 130px;transition:transform .6s cubic-bezier(.65,0,.35,1) 1.6s,opacity .2s ease 2.1s}
+.activa .mute,.estatico .mute{transform:scale(0);opacity:0}
+.reac{position:absolute;font-size:76px;opacity:0}
+.activa .reac{animation:sube 1.6s cubic-bezier(.2,.8,.2,1) both}
+.estatico .reac{opacity:1}
+@keyframes sube{0%{opacity:0;transform:translateY(40px) scale(.4)}40%{opacity:1;transform:translateY(-10px) scale(1.15)}100%{opacity:1;transform:translateY(-30px) scale(1)}}
+.globo{position:absolute;max-width:420px;background:#005C4B;color:#E9EDEF;font:600 25px/1.3 'Inter',sans-serif;padding:14px 20px;border-radius:18px 18px 18px 4px;box-shadow:0 14px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(20px);transition:opacity .4s ease 3.6s,transform .5s cubic-bezier(.3,1.6,.5,1) 3.6s}
+.globo.g2{border-radius:18px 4px 18px 18px;transition-delay:4.1s}
+.activa .globo,.estatico .globo{opacity:1;transform:none}
+/* 17 ficha a ciegas */
+.ficha-profe{position:absolute;width:700px;background:#fff;color:var(--tinta);border-radius:18px;padding:44px 50px;box-shadow:0 34px 70px rgba(0,0,0,.4);font-family:'Inter',sans-serif}
+.ficha-profe.atras{left:1130px;top:140px;transform:rotate(-6deg);opacity:.55!important;filter:blur(3px)}
+.ficha-profe.nitida{left:1160px;top:250px;transform:rotate(2deg)}
+.activa .ficha-profe.nitida{animation:enfoca 1.6s ease .6s both}
+@keyframes enfoca{from{filter:blur(22px)}to{filter:blur(0)}}
+.fp-mat{font-family:var(--display);font-size:64px;text-transform:uppercase;line-height:1}
+.fp-vis{display:inline-block;margin-top:14px;background:#146AEF;color:#fff;font-weight:800;font-size:22px;padding:6px 14px;border-radius:6px}
+.fp-si,.fp-no{margin-top:22px;font-family:var(--display);font-size:48px;text-transform:uppercase;color:#0B7A3E}
+.fp-no{color:#C0262D}
+.fp-cita{margin-top:10px;font-size:26px;line-height:1.35;color:#333}
+.fp-mate{margin-top:24px;padding-top:20px;border-top:2px dashed #ddd;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fp-mate b{width:100%;font-size:24px}
+.fp-mate span{font-weight:700;font-size:20px;background:var(--amarillo);padding:6px 12px;border-radius:6px}
+.fp-pie{margin-top:22px;font-family:var(--mano);font-size:36px;color:var(--azul)}
+/* 19 señal */
+.senal{position:absolute;left:80px;top:390px;width:1760px;height:380px;overflow:visible}
+.trazo{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.trazo.ruido{stroke:rgba(251,243,220,.45);stroke-width:5;transition:stroke-dashoffset 1.2s linear .3s}
+.trazo.limpio{stroke:var(--amarillo);stroke-width:12;transition:stroke-dashoffset 1.4s ease 1.7s}
+.activa .trazo,.estatico .trazo{stroke-dashoffset:0}
+.nodo{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) 1.4s}
+.activa .nodo,.estatico .nodo{transform:none}
+.rotulo-ruido{position:absolute;font:700 26px var(--texto);color:rgba(251,243,220,.5);background:rgba(15,29,71,.55);padding:6px 14px;border-radius:14px}
+/* 20 urna */
+.urna{position:absolute;left:1180px;top:110px;width:600px;height:860px}
+.urna-caja{position:absolute;left:30px;bottom:0;width:540px;height:430px;background:var(--crema);border-radius:10px;box-shadow:0 34px 70px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;text-align:center;z-index:2}
+.urna-caja p{font-family:var(--display);font-size:120px;line-height:.9;color:var(--azul)}
+.urna-caja small{font-family:var(--mano);font-size:60px;color:var(--rojo);text-transform:none}
+.ranura{position:absolute;top:34px;left:120px;width:300px;height:22px;border-radius:11px;background:var(--tinta)}
+.voto{position:absolute;top:0;width:190px;padding:22px 0;text-align:center;background:#fff;color:var(--tinta);font:800 26px var(--texto);border:3px solid var(--tinta);border-radius:4px;opacity:0;z-index:1}
+.voto::before{content:"✕ ";color:var(--rojo);font-family:var(--mano)}
+.activa .voto{animation:votar 2.8s cubic-bezier(.5,0,.5,1) infinite both}
+.estatico .voto{opacity:1;top:200px}
+@keyframes votar{0%{opacity:0;transform:translateY(-60px) rotate(var(--g))}25%{opacity:1}70%{opacity:1;transform:translateY(400px) rotate(0)}100%{opacity:0;transform:translateY(470px) rotate(0) scaleY(.3)}}
+@media (prefers-reduced-motion:reduce){.onda,.mute,.globo,.trazo,.nodo{transition:none}.activa .reac,.activa .voto,.activa .ficha-profe.nitida{animation:none;opacity:1}}
+.eafit-gigante{position:absolute;left:40px;right:40px;bottom:-20px;display:flex;justify-content:space-between;font-family:var(--display);font-weight:400;font-synthesis:none;font-size:470px;line-height:.8;color:var(--amarillo)}
+.eafit-gigante span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.activa .eafit-gigante span,.estatico .eafit-gigante span{transform:none}
+.eafit-gigante span:nth-child(2){transition-delay:.08s}.eafit-gigante span:nth-child(3){transition-delay:.16s}.eafit-gigante span:nth-child(4){transition-delay:.24s}.eafit-gigante span:nth-child(5){transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.eafit-gigante span{transition:none}}
+/* ===== sistema limpio (14–20) ===== */
+.limpio::after{opacity:.05}
+.cab-l{position:absolute;left:80px;top:80px;right:80px;display:flex;gap:28px;align-items:baseline;padding-bottom:22px;border-bottom:2px solid rgba(251,243,220,.25);font:800 22px var(--texto);letter-spacing:.18em;text-transform:uppercase;color:rgba(251,243,220,.75)}
+.cab-l span{color:var(--amarillo)}
+.num-l{position:absolute;right:80px;top:80px;font:800 22px var(--texto);letter-spacing:.18em;color:rgba(251,243,220,.75)}
+.limpio .e{transform:translateY(16px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.limpio.activa .e,.limpio.estatico .e{transform:none}
+.dos{position:absolute;left:80px;display:flex;gap:120px}
+.dos p{width:640px;font:500 32px/1.4 var(--texto);color:#DDE5FA;border-top:2px solid var(--amarillo);padding-top:20px}
+.dos b,.puntos b,.dato b{font-weight:800;color:var(--crema)}
+.raya{position:relative;display:inline-block}
+.raya::after{content:"";position:absolute;left:0;right:0;top:54%;height:6px;background:var(--amarillo);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.65,0,.35,1) .9s}
+.activa .raya::after,.estatico .raya::after{transform:scaleX(1)}
+.cinco{position:absolute;left:80px;right:80px;top:740px;display:grid;grid-template-columns:repeat(5,1fr);gap:40px;list-style:none}
+.cinco li{border-top:2px solid rgba(251,243,220,.35);padding-top:22px;font:700 30px/1.2 var(--texto);color:var(--crema)}
+.cinco b{display:block;font-family:var(--display);font-weight:400;font-size:72px;line-height:1;color:var(--amarillo);margin-bottom:12px}
+.puntos{position:absolute;list-style:none}
+.puntos li{font:500 32px/1.4 var(--texto);color:#DDE5FA;padding:20px 0;border-top:2px solid rgba(251,243,220,.2)}
+.linea-sem{position:absolute;left:1240px;top:420px;width:600px;height:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.linea-sem span{display:flex;align-items:center;justify-content:center;border:2px solid rgba(251,243,220,.5);font-family:var(--display);font-size:72px;color:var(--crema)}
+.linea-sem span:nth-child(1){background:var(--amarillo);border-color:var(--amarillo);color:var(--tinta)}
+.linea-sem span:nth-child(9){background:var(--crema);border-color:var(--crema);color:var(--azul)}
+.pie-l,.et-l{position:absolute;font:600 26px/1.35 var(--texto);color:var(--crema);letter-spacing:.01em}
+.pasos{position:absolute;list-style:none}
+.pasos li{display:flex;gap:30px;padding:22px 0;border-top:2px solid rgba(251,243,220,.2);font:500 30px/1.4 var(--texto);color:#DDE5FA}
+.pasos b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.05;color:var(--amarillo);flex:none;width:60px}
+.pasos em{font-style:normal;font-weight:800;color:var(--crema)}
+.ficha-l{position:absolute;left:1140px;top:230px;width:700px;background:var(--crema);color:var(--tinta);padding:50px 56px;font-family:var(--texto)}
+.activa .ficha-l{animation:enfoca 1.4s ease .5s both}
+.fl-tag{font:800 20px var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--azul)}
+.fl-mat{font-family:var(--display);font-size:84px;line-height:1;text-transform:uppercase;margin-top:14px}
+.fl-si{display:inline-block;margin-top:24px;font:800 22px var(--texto);letter-spacing:.14em;text-transform:uppercase;background:var(--tinta);color:var(--amarillo);padding:8px 16px}
+.fl-cita{margin-top:24px;font:500 28px/1.45 var(--texto);color:#333}
+.fl-mate{margin-top:30px;padding-top:24px;border-top:2px solid #E3D9BD;display:flex;flex-wrap:wrap;gap:10px}
+.fl-mate p{width:100%;font:800 20px var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:4px}
+.fl-mate span{font:700 20px var(--texto);border:2px solid var(--tinta);padding:6px 12px}
+.dato{position:absolute;font:500 34px/1.45 var(--texto);color:#DDE5FA}
+.flujo{position:absolute;left:80px;right:80px;top:640px;display:flex;align-items:stretch;gap:0}
+.flujo div{flex:1;border:2px solid rgba(251,243,220,.45);padding:34px 36px}
+.flujo div.fin{background:var(--amarillo);border-color:var(--amarillo)}
+.flujo div.fin p,.flujo div.fin b{color:var(--tinta)}
+.flujo b{font-family:var(--display);font-weight:400;font-size:56px;color:var(--amarillo);line-height:1}
+.flujo p{margin-top:16px;font:700 32px/1.3 var(--texto);color:var(--crema)}
+.flujo i{flex:none;width:90px;position:relative}
+.flujo i::before{content:"";position:absolute;left:14px;right:22px;top:50%;height:2px;background:var(--crema)}
+.flujo i::after{content:"";position:absolute;right:16px;top:calc(50% - 9px);border-left:16px solid var(--crema);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.senal-l{position:absolute;left:80px;top:400px;width:1760px;height:220px;overflow:visible}
+.t-ruido,.t-limpio{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.t-ruido{stroke:rgba(175,192,238,.6);stroke-width:3;transition:stroke-dashoffset 1.1s linear .4s}
+.t-limpio{stroke:var(--amarillo);stroke-width:7;transition:stroke-dashoffset 1.3s ease 1.6s}
+.activa .t-ruido,.activa .t-limpio,.estatico .t-ruido,.estatico .t-limpio{stroke-dashoffset:0}
+.t-nodo{fill:var(--crema)}
+.tres-l{position:absolute;list-style:none;width:660px}
+.tres-l li{font:500 28px/1.35 var(--texto);color:#DDE5FA;padding:14px 0;border-top:2px solid rgba(251,243,220,.2)}
+.tres-l b{display:inline-block;min-width:250px;font-weight:800;color:var(--amarillo)}
+.casilla-l{position:absolute;left:1420px;top:360px;width:400px;height:400px}
+.casilla-l path{fill:none;stroke:var(--amarillo);stroke-width:14;stroke-linecap:square;stroke-dasharray:1;stroke-dashoffset:1}
+.casilla-l .x1{transition:stroke-dashoffset .5s cubic-bezier(.65,0,.35,1) 1.3s}.casilla-l .x2{transition:stroke-dashoffset .5s cubic-bezier(.65,0,.35,1) 1.7s}
+.activa .casilla-l path,.estatico .casilla-l path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.raya::after,.t-ruido,.t-limpio,.casilla-l path{transition:none}.activa .ficha-l{animation:none}}
+/* ===== 14–20: tipografía EAFIT (Inter, como eafit.edu.co) ===== */
+.limpio .d{font-family:'Inter',system-ui,sans-serif;font-weight:900;text-transform:none;letter-spacing:-.035em;line-height:1.02}
+.limpio,.limpio .cab-l,.limpio .num-l,.limpio .dos p,.limpio .cinco li,.limpio .puntos li,.limpio .pasos li,.limpio .dato,.limpio .pie-l,.limpio .et-l,.limpio .tres-l li,.limpio .flujo p{font-family:'Inter',system-ui,sans-serif}
+.limpio .cinco b,.limpio .pasos b,.limpio .flujo b,.limpio .linea-sem span,.limpio .fl-mat{font-family:'Inter',system-ui,sans-serif;font-weight:900;letter-spacing:-.03em}
+.limpio .cinco b{font-size:56px}.limpio .pasos b{font-size:34px}.limpio .flujo b{font-size:44px}.limpio .linea-sem span{font-size:56px}
+.limpio .fl-mat{font-size:64px;text-transform:none}
+.limpio .eafit-gigante{font-family:'Inter',system-ui,sans-serif;font-weight:900;letter-spacing:-.06em;font-size:520px;line-height:1;bottom:-70px;justify-content:center}
+.limpio .fl-tag,.limpio .fl-si,.limpio .fl-cita,.limpio .fl-mate p,.limpio .fl-mate span{font-family:'Inter',system-ui,sans-serif}
+/* ===== 14–20 en el lenguaje de la 1–13, con fotos ===== */
+.foto-c{position:absolute}
+.foto-c .halo{position:absolute;left:-60px;top:-40px;width:calc(100% + 110px);opacity:.95}
+.foto-c .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;border:10px solid var(--crema);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.cinco-d{position:absolute;left:80px;right:80px;top:820px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;list-style:none}
+.cinco-d li{font:800 28px/1.2 var(--texto);color:var(--crema);border-top:4px solid var(--amarillo);padding-top:16px}
+.cinco-d b{display:block;font-family:var(--display);font-weight:400;font-size:64px;line-height:1;color:var(--amarillo);margin-bottom:6px}
+.puntos-d,.pasos-d,.tres-d{position:absolute;list-style:none}
+.puntos-d li{font:500 32px/1.4 var(--texto);color:#DDE5FA;padding:16px 0 16px 44px;position:relative}
+.puntos-d li::before{content:"";position:absolute;left:0;top:30px;width:22px;height:22px;background:var(--amarillo)}
+.puntos-d b,.pasos-d em,.tres-d b{font-weight:800;color:var(--crema);font-style:normal}
+.pasos-d li{display:flex;gap:26px;padding:16px 0;font:500 32px/1.4 var(--texto);color:#DDE5FA}
+.pasos-d b{font-family:var(--display);font-weight:400;font-size:64px;line-height:.95;color:var(--amarillo);width:44px;flex:none}
+.tres-pasos{position:absolute;left:84px;top:700px;width:1000px;display:flex;align-items:center;gap:16px}
+.tres-pasos p{flex:1;background:var(--azul-osc);border:3px solid rgba(251,243,220,.35);padding:22px 22px;font:800 26px/1.25 var(--texto);color:var(--crema)}
+.tres-pasos p.fin{background:var(--amarillo);border-color:var(--amarillo);color:var(--tinta)}
+.tres-pasos b{display:block;font-family:var(--display);font-weight:400;font-size:52px;line-height:1;color:var(--amarillo);margin-bottom:6px}
+.tres-pasos p.fin b{color:var(--tinta)}
+.tres-pasos i{font-style:normal;font:800 40px var(--texto);color:var(--crema)}
+.senal-d{position:absolute;left:80px;top:470px;width:1160px;height:220px;overflow:visible}
+.senal-d .t-ruido,.senal-d .t-limpio{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.senal-d .t-ruido{stroke:rgba(175,192,238,.7);stroke-width:4;transition:stroke-dashoffset 1.1s linear .4s}
+.senal-d .t-limpio{stroke:var(--amarillo);stroke-width:10;transition:stroke-dashoffset 1.3s ease 1.5s}
+.activa .senal-d path,.estatico .senal-d path{stroke-dashoffset:0}
+.tres-d li{font:500 30px/1.35 var(--texto);color:#DDE5FA;padding:8px 0}
+.tres-d b{display:inline-block;min-width:270px;color:var(--amarillo)}
+.cel-d{position:absolute;left:1340px;top:170px;width:480px;height:820px;background:var(--crema);border:12px solid var(--tinta);border-radius:48px;padding:40px 30px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.cd-cab{font-family:var(--display);font-size:44px;text-transform:uppercase;color:var(--azul);border-bottom:3px solid var(--azul);padding-bottom:16px;margin-bottom:24px}
+.cd-m{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:18px;font:500 25px/1.35 var(--texto);color:var(--tinta);box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.foto-ancha{position:absolute;left:1100px;top:330px;width:740px;height:600px;border:10px solid var(--crema);overflow:hidden;transform:rotate(2deg);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.foto-ancha img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+@media (prefers-reduced-motion:reduce){.senal-d path{transition:none}}
+.busto-f{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(to bottom,#000 70%,transparent 98%)}
 </style>
 </head>
 <body>
@@ -177,7 +423,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </svg>
   <p class="mano e e1" style="position:absolute;left:80px;top:150px;font-size:46px;color:var(--amarillo)">Administración de Negocios · EAFIT</p>
   <h1 class="d e e2" style="position:absolute;left:80px;top:240px;font-size:168px;width:1080px">La carrera<br>que va a<br><span class="y">dirigir el futuro</span></h1>
-  <p class="firma e e5">Emmanuel Ortiz Serna <span class="y">&amp;</span> Sara &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Representación estudiantil 2027</span></p>
+  <p class="firma e e5">Emmanuel Ortiz Serna <span class="y">&amp;</span> Sara Betancourth &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Representación estudiantil 2027</span></p>
   </section>
 
 <!-- · MERCO -->
@@ -190,7 +436,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </div>
   <div class="cinta" style="left:1390px;top:62px;transform:rotate(-6deg)"></div>
   <p class="credito" style="right:24px;bottom:16px">Gráfico: La República</p>
-  <p class="num">2/23</p>
+  <p class="num">2/24</p>
 </section>
 
 <!-- · EL NÚMERO 1 -->
@@ -203,7 +449,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d y e e4" style="position:absolute;left:76px;top:590px;font-size:230px;line-height:.9">10.000</p>
   <p class="mano e e5" style="position:absolute;left:90px;top:810px;font-size:52px">puntos. puntaje perfecto.</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: Grupo Bancolombia</p>
-  <p class="num">3/23</p>
+  <p class="num">3/24</p>
 </section>
 
 <!-- · PREGUNTA -->
@@ -212,7 +458,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <path d="M40 140 L18 60 L58 52 Z"/><path d="M98 104 L96 14 L136 20 Z"/><path d="M160 112 L196 34 L226 58 Z"/><path d="M196 166 L276 140 L282 178 Z"/>
   </svg>
   <h2 class="d e e1" style="position:absolute;left:80px;top:300px;font-size:250px">¿Saben qué<br><span class="y">estudió?</span></h2>
-  <p class="num">4/23</p>
+  <p class="num">4/24</p>
 </section>
 
 <!-- · LA RESPUESTA -->
@@ -222,7 +468,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <h2 class="d y e e2" style="position:absolute;left:80px;top:530px;font-size:150px">Aquí, en EAFIT.</h2>
   <p class="mano e e3" style="position:absolute;left:90px;top:740px;font-size:50px">(después hizo un MBA en Babson College)</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: Cambio</p>
-  <p class="num">5/23</p>
+  <p class="num">5/24</p>
 </section>
 
 <!-- · 16 DE 100 -->
@@ -237,7 +483,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </div>
   <div class="grilla" id="grilla100" style="left:1000px;top:100px"></div>
   <p class="credito" style="right:24px;bottom:16px">Fotos: Universidad EAFIT</p>
-  <p class="num">6/23</p>
+  <p class="num">6/24</p>
 </section>
 
 <!-- · LA RECTORA -->
@@ -249,7 +495,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e4" style="position:absolute;left:84px;top:640px;font-size:60px;width:820px">También <span class="y">administradora<br>de negocios</span> de EAFIT.</p>
   <p class="cuerpo e e5" style="position:absolute;left:84px;top:840px">Puesto <b>24</b> en Merco Líderes 2026.</p>
   <p class="credito" style="right:24px;bottom:16px">Foto: El Espectador</p>
-  <p class="num">7/23</p>
+  <p class="num">7/24</p>
 </section>
 
 <!-- · LOS 7 -->
@@ -269,7 +515,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <div class="lider  e e5"><div class="marco"><img src="img/busto-velez.png" alt="Juan Camilo Vélez"></div><span class="pu">Puesto 90</span><h3>Juan Camilo Vélez</h3><p>Sufi</p></div>
   </div>
   <p class="credito" style="right:24px;bottom:16px">Fotos: Grupo Bancolombia, Valora Analitik, El Colombiano, El Espectador, La República, Universidad EAFIT</p>
-  <p class="num">8/23</p>
+  <p class="num">8/24</p>
 </section>
 
 <!-- · NO ES CASUALIDAD -->
@@ -279,7 +525,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e3" style="position:absolute;left:80px;top:460px;font-size:80px">de personas…</p>
   <h2 class="d y e e4" style="position:absolute;left:80px;top:640px;font-size:180px">Eso no es casualidad.</h2>
   <p class="credito" style="right:24px;bottom:16px">Población: proyección DANE</p>
-  <p class="num">9/23</p>
+  <p class="num">9/24</p>
 </section>
 
 <!-- · EL MITO -->
@@ -293,14 +539,14 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d" style="color:var(--tinta);font-size:96px">"La que se escoge por descarte."</p>
   </div>
   <div class="cinta" style="left:1560px;top:568px;transform:rotate(9deg)"></div>
-  <p class="num">10/23</p>
+  <p class="num">10/24</p>
 </section>
 
 <!-- · LA PREGUNTA INCÓMODA -->
 <section class="slide" data-nota="Entonces… pregunta directa. Sin sarcasmo.">
   <p class="mano e e1" style="position:absolute;left:80px;top:290px;font-size:56px;color:var(--amarillo)">entonces…</p>
   <h2 class="d e e2" style="position:absolute;left:80px;top:380px;font-size:136px;width:1600px">¿Por qué los que dicen eso <span class="y">no están en esa lista?</span></h2>
-  <p class="num">11/23</p>
+  <p class="num">11/24</p>
 </section>
 
 <!-- · EL SENTIDO -->
@@ -312,7 +558,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d e e4" style="font-size:118px;margin-top:20px">Liderar <span class="y">las transformaciones</span></p>
   </div>
   <p class="mano e e5" style="position:absolute;left:90px;top:840px;font-size:56px">de las organizaciones del país.</p>
-  <p class="num">12/23</p>
+  <p class="num">12/24</p>
 </section>
 
 <!-- · LA EXIGENCIA -->
@@ -329,146 +575,154 @@ body{font-family:var(--texto);color:var(--crema)}
     <p class="d" style="color:var(--tinta);font-size:72px;margin-top:10px">Una formación a la altura de lo que vamos a liderar</p>
   </div>
   <div class="cinta" style="left:1560px;top:560px;transform:rotate(8deg)"></div>
-  <p class="num">13/23</p>
+  <p class="num">13/24</p>
 </section>
 
-<!-- · EL PORQUÉ -->
-<section class="slide" data-nota="El porqué. Bajar la voz en 'abandonados'. Mientras se dibujan las líneas: 'queremos que vuelvan a sentir acompañamiento'. De aquí salen los pilares.">
-  <p class="mano e e1" style="position:absolute;left:80px;top:150px;font-size:52px;color:var(--amarillo)">pero hoy…</p>
-  <h2 class="d e e1" style="position:absolute;left:80px;top:230px;font-size:120px;width:900px">Muchos estudiantes se sienten <span class="y">abandonados.</span></h2>
-  <p class="mano e e4" style="position:absolute;left:90px;top:800px;font-size:60px;width:860px">queremos que vuelvan a sentir acompañamiento.</p>
-  <svg class="red" viewBox="0 0 860 820" aria-hidden="true" style="position:absolute;left:1000px;top:130px;width:860px;height:820px"><line pathLength="1" x1="371" y1="194" x2="468" y2="111" style="transition-delay:0.90s"/><line pathLength="1" x1="371" y1="194" x2="410" y2="346" style="transition-delay:0.93s"/><line pathLength="1" x1="444" y1="706" x2="469" y2="587" style="transition-delay:0.96s"/><line pathLength="1" x1="444" y1="706" x2="567" y2="672" style="transition-delay:0.99s"/><line pathLength="1" x1="89" y1="114" x2="166" y2="268" style="transition-delay:1.02s"/><line pathLength="1" x1="89" y1="114" x2="259" y2="78" style="transition-delay:1.05s"/><line pathLength="1" x1="588" y1="136" x2="468" y2="111" style="transition-delay:1.08s"/><line pathLength="1" x1="588" y1="136" x2="738" y2="225" style="transition-delay:1.11s"/><line pathLength="1" x1="99" y1="559" x2="244" y2="570" style="transition-delay:1.14s"/><line pathLength="1" x1="99" y1="559" x2="232" y2="421" style="transition-delay:1.17s"/><line pathLength="1" x1="371" y1="194" x2="259" y2="78" style="transition-delay:1.20s"/><line pathLength="1" x1="604" y1="474" x2="535" y2="359" style="transition-delay:1.23s"/><line pathLength="1" x1="604" y1="474" x2="724" y2="395" style="transition-delay:1.26s"/><line pathLength="1" x1="166" y1="268" x2="68" y2="326" style="transition-delay:1.29s"/><line pathLength="1" x1="166" y1="268" x2="232" y2="421" style="transition-delay:1.32s"/><line pathLength="1" x1="685" y1="682" x2="567" y2="672" style="transition-delay:1.35s"/><line pathLength="1" x1="685" y1="682" x2="788" y2="758" style="transition-delay:1.38s"/><line pathLength="1" x1="336" y1="469" x2="232" y2="421" style="transition-delay:1.41s"/><line pathLength="1" x1="336" y1="469" x2="244" y2="570" style="transition-delay:1.44s"/><line pathLength="1" x1="355" y1="613" x2="469" y2="587" style="transition-delay:1.47s"/><line pathLength="1" x1="355" y1="613" x2="244" y2="570" style="transition-delay:1.50s"/><line pathLength="1" x1="738" y1="225" x2="769" y2="104" style="transition-delay:1.53s"/><line pathLength="1" x1="738" y1="225" x2="724" y2="395" style="transition-delay:1.56s"/><line pathLength="1" x1="232" y1="421" x2="244" y2="570" style="transition-delay:1.59s"/><line pathLength="1" x1="588" y1="136" x2="769" y2="104" style="transition-delay:1.62s"/><line pathLength="1" x1="410" y1="346" x2="535" y2="359" style="transition-delay:1.65s"/><line pathLength="1" x1="336" y1="469" x2="410" y2="346" style="transition-delay:1.68s"/><line pathLength="1" x1="786" y1="499" x2="724" y2="395" style="transition-delay:1.71s"/><line pathLength="1" x1="604" y1="474" x2="786" y2="499" style="transition-delay:1.74s"/><line pathLength="1" x1="788" y1="758" x2="567" y2="672" style="transition-delay:1.77s"/><line pathLength="1" x1="444" y1="706" x2="325" y2="763" style="transition-delay:1.80s"/><line pathLength="1" x1="355" y1="613" x2="325" y2="763" style="transition-delay:1.83s"/><line pathLength="1" x1="325" y1="763" x2="168" y2="747" style="transition-delay:1.86s"/><line pathLength="1" x1="168" y1="747" x2="244" y2="570" style="transition-delay:1.89s"/><line pathLength="1" x1="232" y1="421" x2="68" y2="326" style="transition-delay:1.92s"/><circle cx="371" cy="194" r="22" style="transition-delay:0.90s"/><circle cx="444" cy="706" r="22" style="transition-delay:0.94s"/><circle cx="89" cy="114" r="22" style="transition-delay:0.98s"/><circle cx="588" cy="136" r="22" style="transition-delay:1.02s"/><circle cx="99" cy="559" r="22" style="transition-delay:1.06s"/><circle cx="259" cy="78" r="22" style="transition-delay:1.10s"/><circle cx="468" cy="111" r="22" style="transition-delay:1.14s"/><circle cx="604" cy="474" r="22" style="transition-delay:1.18s"/><circle cx="166" cy="268" r="22" style="transition-delay:1.22s"/><circle cx="685" cy="682" r="22" style="transition-delay:1.26s"/><circle cx="336" cy="469" r="22" style="transition-delay:1.30s"/><circle cx="355" cy="613" r="22" style="transition-delay:1.34s"/><circle cx="738" cy="225" r="22" style="transition-delay:1.38s"/><circle cx="232" cy="421" r="22" style="transition-delay:1.42s"/><circle cx="769" cy="104" r="22" style="transition-delay:1.46s"/><circle cx="410" cy="346" r="22" style="transition-delay:1.50s"/><circle cx="786" cy="499" r="22" style="transition-delay:1.54s"/><circle cx="788" cy="758" r="22" style="transition-delay:1.58s"/><circle cx="724" cy="395" r="22" style="transition-delay:1.62s"/><circle cx="325" cy="763" r="22" style="transition-delay:1.66s"/><circle cx="469" cy="587" r="22" style="transition-delay:1.70s"/><circle cx="168" cy="747" r="22" style="transition-delay:1.74s"/><circle cx="567" cy="672" r="22" style="transition-delay:1.78s"/><circle cx="535" cy="359" r="22" style="transition-delay:1.82s"/><circle cx="244" cy="570" r="22" style="transition-delay:1.86s"/><circle cx="68" cy="326" r="22" style="transition-delay:1.90s"/></svg>
-  <p class="num">14/23</p>
-</section>
-
-<!-- · PILARES -->
-<section class="slide" data-nota="Antes de las propuestas, el marco. Tres pilares. Señalar cada columna y lo que sostiene: la carrera. Abajo están las propuestas que salen de cada una.">
-  <img class="e e1" src="img/circulo-halftone.png" alt="" style="position:absolute;left:560px;top:120px;width:800px;opacity:.9">
-  <p class="mano e e1" style="position:absolute;left:80px;top:60px;font-size:48px;color:var(--amarillo)">nuestra campaña se sostiene en</p>
-  <p class="d e e1" style="position:absolute;left:80px;top:120px;font-size:96px">3 pilares</p>
-  <div class="templo">
-    <svg class="frontis" viewBox="0 0 1260 250" aria-hidden="true">
-      <polygon points="630,18 1240,178 20,178" fill="var(--crema)"/>
-      <polygon points="630,58 1150,170 110,170" fill="var(--azul-osc)"/>
-      <rect x="0" y="186" width="1260" height="56" fill="var(--crema)"/>
-      <text x="630" y="160" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="40" fill="var(--amarillo)" letter-spacing="3">ADMINISTRACIÓN DE NEGOCIOS</text>
-      <text x="630" y="228" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="800" font-size="28" fill="var(--azul)" letter-spacing="6">LA CARRERA QUE VA A DIRIGIR EL FUTURO</text>
-    </svg>
-    <div class="col" style="left:70px;transition-delay:0.1s"><div class="fuste"></div><div class="capitel"></div>
-      <div class="placa"><p class="d">Presencia</p></div><p class="lema">estar donde se decide</p></div>
-    <div class="sosten e e6" style="left:-70px"><span><b>1</b>Asambleas</span><span><b>5</b>Pro democracia</span></div>
-    <div class="col" style="left:480px;transition-delay:0.3s"><div class="fuste"></div><div class="capitel"></div>
-      <div class="placa"><p class="d">Información</p></div><p class="lema">decidir sabiendo</p></div>
-    <div class="sosten e e6" style="left:410px"><span><b>2</b>App de profes</span><span><b>4</b>Redes</span></div>
-    <div class="col" style="left:890px;transition-delay:0.5s"><div class="fuste"></div><div class="capitel"></div>
-      <div class="placa"><p class="d">Comunidad</p></div><p class="lema">que nadie se sienta solo</p></div>
-    <div class="sosten e e6" style="left:820px"><span><b>3</b>Espacios para compartir</span></div>
-    <div class="gradas e e2"><i style="width:1260px"></i><i style="width:1300px"></i><i style="width:1340px"></i></div>
+<!-- · EAFIT: EL ESTÁNDAR -->
+<section class="slide" data-nota="El puente entre la lista y las propuestas. Señalar a los tres: ellos llegaron. Luego, despacio: llevar este nombre es una responsabilidad. Con el país y con nosotros mismos.">
+  <p class="mano e e1" style="position:absolute;left:80px;top:150px;font-size:54px;color:var(--amarillo)">ellos llegaron. ahora nos toca a nosotros.</p>
+  <h2 class="d e e2" style="position:absolute;left:80px;top:240px;font-size:124px;width:960px">Llevar este nombre es una <span class="y">responsabilidad.</span></h2>
+  <div class="e e3" style="position:absolute;left:84px;top:700px;width:900px">
+    <p class="cuerpo" style="font-size:34px"><b>Con el país</b>, que espera que seamos muy buenos.</p>
+    <p class="cuerpo" style="font-size:34px;margin-top:18px"><b>Con nosotros mismos</b>: ver hasta dónde podemos llegar.</p>
   </div>
-  <p class="num">15/23</p>
+  <img class="e e2" src="img/circulo-halftone.png" alt="" style="position:absolute;right:90px;top:170px;width:820px">
+  <img class="e e3" src="img/busto-calle-f.png" alt="Juan Esteban Calle" style="position:absolute;right:470px;bottom:60px;height:460px">
+  <img class="e e4" src="img/busto-sierra-f.png" alt="Ricardo Sierra" style="position:absolute;right:40px;bottom:60px;height:520px">
+  <img class="e e5" src="img/busto-mora-f.png" alt="Juan Carlos Mora Uribe" style="position:absolute;right:250px;bottom:60px;height:570px">
+  <p class="credito" style="right:80px;bottom:20px">Fotos: Grupo Bancolombia y prensa colombiana</p>
+  <p class="num">14/24</p>
 </section>
 
-<!-- · PROPUESTA 1: REPRESENTACIÓN PRESENTE -->
-<section class="slide" data-nota="Así lo vamos a hacer. Primera: estar. Señalar las palomitas: ir y contar, las dos cosas.">
-  <p class="prop e e1"><b>1/5</b> <span style="color:var(--crema)">pilar presencia</span> · así lo vamos a hacer</p>
-  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:126px;width:1000px">Si estamos para representar, <span class="y">tenemos que estar.</span></h2>
-  <p class="cuerpo e e3" style="position:absolute;left:84px;top:740px;width:860px;font-size:34px">Vamos a <b>todas las asambleas</b>. Y después les contamos <b>qué se decidió</b>.</p>
-  <div class="papel e e2" style="left:1130px;top:200px;width:690px;height:620px;transform:rotate(2deg);padding:70px 64px">
-    <p class="mano" style="color:var(--azul);font-size:46px">representación presente</p>
-    <div class="fila" style="margin-top:22px"><span class="d">Asamblea</span><span class="check" style="transition-delay:.6s">✓ fuimos</span></div>
-    <div class="fila"><span class="d">Decisiones</span><span class="check" style="transition-delay:.8s">✓ anotadas</span></div>
-    <div class="fila"><span class="d">Les contamos</span><span class="check" style="transition-delay:1s">✓ a todos</span></div>
-    <div class="fila"><span class="d">Siguiente</span><span class="check" style="transition-delay:1.2s">✓ ahí estamos</span></div>
-  </div>
-  <div class="cinta" style="left:1390px;top:174px;transform:rotate(-5deg)"></div>
-  <p class="num">16/23</p>
+<!-- · PARED DE MARCAS -->
+<section class="slide pared" data-pasos="2" data-nota="Dejar que miren la pared: marcas que usan todos los días, detrás gente de EAFIT. Flecha: se apagan las demás. «Y estas 19, de administradores. Unas las fundaron, otras las dirigen. Esa es la carrera que queremos representar.»">
+  <p class="mano e e1" style="position:absolute;left:80px;top:60px;font-size:50px;color:var(--amarillo)">marcas que usas todos los días.</p>
+  <h2 class="d e e1 pared-t1" style="position:absolute;left:80px;top:118px;font-size:92px;width:1760px">Detrás, gente de <span class="y">EAFIT.</span></h2>
+  <h2 class="d pared-t2" style="position:absolute;left:80px;top:118px;font-size:92px;width:1760px">Y estas 19, de <span class="y">administradores.</span></h2>
+  <ul class="pared-g"><li class="ad" style="--k:0"><img src="img/logos/bancolombia.svg" alt="Bancolombia"><small>Juan Carlos Mora</small></li><li class="no" style="--k:1"><img src="https://gruponutresa.com/wp-content/uploads/2022/08/logo-noel.png" alt="Noel" style="transform:scale(1.8)"></li><li class="ad" style="--k:2"><img src="img/logos/easyfly.svg" alt="EasyFly"><small>Alfonso Ávila</small></li><li class="ad" style="--k:3"><img src="img/logos/nequi.svg" alt="Nequi" style="transform:scale(1.5)"><small>Juan Carlos Mora</small></li><li class="no" style="--k:4"><img src="https://gruponutresa.com/wp-content/uploads/2022/08/logo-zenu-180-anc.png" alt="Zenú" style="transform:scale(1.8)"></li><li class="ad" style="--k:5"><img src="img/logos/mercedes-campuzano.png" alt="Mercedes Campuzano"><small>Mercedes Campuzano</small></li><li class="no" style="--k:6"><img src="https://gruponutresa.com/wp-content/uploads/2022/08/logo-jet.png" alt="Jet" style="transform:scale(1.8)"></li><li class="ad" style="--k:7"><img src="img/logos/postobon.svg" alt="Postobón"><small>Miguel Escobar</small></li><li class="ad" style="--k:8"><img src="img/logos/marketing-personal.png" alt="Marketing Personal"><small>Carlos A. Roldán</small></li><li class="no" style="--k:9"><img src="https://gruponutresa.com/wp-content/uploads/2022/08/logo-crem-helado.png" alt="Crem Helado" style="transform:scale(1.8)"></li><li class="ad" style="--k:10"><img src="img/logos/hit.png" alt="Hit" style="max-height:96px"><small>Miguel Escobar</small></li><li class="ad" style="--k:11"><img src="img/logos/sempli.svg" alt="Sempli"><small>Esteban Velasco</small></li><li class="ad" style="--k:12"><img src="img/logos/gourmet.png" alt="Gourmet"><small>Luis A. Botero</small></li><li class="no" style="--k:13"><img src="https://gruponutresa.com/wp-content/uploads/2022/08/logo-el-corral.png" alt="El Corral" style="transform:scale(1.8)"></li><li class="ad" style="--k:14"><img src="img/logos/aerorepublica.png" alt="AeroRepública"><small>Alfonso Ávila</small></li><li class="ad" style="--k:15"><img src="img/logos/colombiana.svg" alt="Colombiana"><small>Miguel Escobar</small></li><li class="no" style="--k:16"><img src="img/logos/monastery.png" alt="Monastery"></li><li class="ad" style="--k:17"><img src="img/logos/celsia.jpg" alt="Celsia"><small>Ricardo Sierra</small></li><li class="ad" style="--k:18"><img src="img/logos/mente.svg" alt="Mente, antes Exponencial Confirming"><small>María Camila Muñoz · antes Exponencial</small></li><li class="no" style="--k:19"><img src="https://gruponutresa.com/wp-content/uploads/2022/12/logofestival.svg" alt="Festival" style="transform:scale(1.8)"></li><li class="ad" style="--k:20"><img src="img/logos/agua-cristal.png" alt="Agua Cristal"><small>Miguel Escobar</small></li><li class="ad" style="--k:21"><img src="img/logos/tcc.svg" alt="TCC"><small>Josefina Agudelo</small></li><li class="no" style="--k:22"><img src="img/logos/sura.svg" alt="Sura"></li><li class="osc ad" style="--k:23"><img src="img/logos/geekboss.png" alt="Geekboss"><small>Felipe Aristizábal</small></li><li class="osc ad" style="--k:24"><img src="img/logos/hatsu.png" alt="Hatsu"><small>Miguel Escobar</small></li><li class="no" style="--k:25"><img src="img/logos/corona-co.svg" alt="Corona"></li><li class="ad" style="--k:26"><img src="img/logos/sientochenta.png" alt="Sientochenta"><small>Silvana Mejía</small></li><li class="ad" style="--k:27"><img src="img/logos/banco-agrario.svg" alt="Banco Agrario" style="transform:scale(1.5)"><small>Andrés Puyo</small></li><li class="no" style="--k:28"><img src="https://gruponutresa.com/wp-content/uploads/2022/08/logo-cafe-sello-rojo.png" alt="Sello Rojo" style="transform:scale(1.8)"></li><li class="no" style="--k:29"><img src="https://gruponutresa.com/wp-content/uploads/2022/08/logo-ranchera.png" alt="Ranchera" style="transform:scale(1.8)"></li></ul>
+  <p class="credito" style="right:80px;bottom:20px">Logos: sitios oficiales y Wikimedia Commons · Personas: Merco Líderes 2025 y prensa</p>
+  <p class="num">15/24</p>
 </section>
 
-<!-- · PROPUESTA 2: PÁGINA DE PROFESORES -->
-<section class="slide" data-nota="La página. Recalcar dos cosas: dice en qué semestre la vio, y se opina de la clase, no de la persona. Señalar el comentario tachado.">
-  <p class="prop e e1"><b>2/5</b> <span style="color:var(--crema)">pilar información</span> · para matricular informados</p>
-  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:104px;width:800px">Una página de <span class="y">recomendaciones de profesores.</span></h2>
-  <p class="cuerpo e e3" style="position:absolute;left:84px;top:650px;width:780px;font-size:34px">Cada estudiante dice <b>en qué semestre vio la materia</b> y opina sobre <b>la clase</b>.</p>
-  <p class="mano e e4" style="position:absolute;left:90px;top:840px;font-size:54px">opiniones sí. ataques personales, no.</p>
-  <div class="web e e2" style="left:960px;top:230px;transform:rotate(1.5deg)" aria-label="Maqueta de la página de recomendaciones">
-    <div class="barra"><i></i><i></i><i></i><span class="url">recomendaciones · Administración de Negocios</span></div>
-    <div class="cab"><p class="marca">UNIVERSIDAD<b>EAFIT</b></p><nav><span>Materias</span><span>Profesores</span><span>Opinar</span></nav></div>
-    <div class="hero"><img src="img/campus-eafit.jpg" alt=""><div><h4>Matricula<br>informado.</h4><p class="buscar">Busca una materia<span>Buscar</span></p></div></div>
-    <div class="filtros"><span class="on">Todas</span><span>Visto en 2026-1</span><span>Visto en 2025-2</span></div>
-    <div class="rejilla">
-      <div class="ficha"><h5>Contabilidad financiera</h5><span class="vis">Visto en 2026-1</span><div class="nivel"><i></i><i></i><i></i><i></i><i class="off"></i></div><p>Exigente, pero explica con casos reales.</p></div>
-      <div class="ficha"><h5>Microeconomía</h5><span class="vis">Visto en 2025-2</span><div class="nivel"><i></i><i></i><i></i><i></i><i></i></div><p>Llegar con la lectura hecha.</p></div>
-      <div class="ficha bloq"><p><span class="tachon">“Ese profe es un…”</span></p><span class="sello" style="right:20px;top:14px">no se publica</span></div>
-    </div>
+<!-- · EL MEDIO -->
+<section class="slide" data-nota="El cómo. Leer la primera línea y dejar que el tachón haga su trabajo. Luego: venimos a ser el medio. Abajo, las cinco formas de hacerlo.">
+  <p class="d e e1" style="position:absolute;left:80px;top:130px;font-size:84px;color:#AFC0EE">No venimos a ser <span class="tachon">la voz de todos.</span></p>
+  <h2 class="d e e2" style="position:absolute;left:80px;top:250px;font-size:128px;width:1080px">Venimos a ser el medio para que <span class="y">todos tengan voz.</span></h2>
+  <img class="fd-halo e e3" src="img/circulo-halftone.png" alt="" style="left:1500px;top:180px">
+  <div class="ficha-d e e4" style="top:300px;transform:rotate(-2deg)">
+    <p class="fd-et">la carrera de los presidentes</p>
+    <p class="fd-marca">27%</p>
+    <p class="fd-n">de los más de 500 líderes empresariales del país <b>estudiaron Administración.</b></p>
+    <p class="fd-q">Es la carrera que más presidentes forma.</p>
   </div>
-  <p class="num">17/23</p>
+  <ol class="cinco-d e e4">
+    <li><b>1</b>Una carrera unida</li><li><b>2</b>Matricular sabiendo</li><li><b>3</b>Asambleas que sirvan</li><li><b>4</b>Menos ruido</li><li><b>5</b>Votar</li>
+  </ol>
+  <p class="credito" style="right:80px;bottom:20px">Dato: revista Líderes 2026, vía La Nota Económica</p>
+  <p class="num">16/24</p>
 </section>
 
-<!-- · PROPUESTA 3: ESPACIOS PARA COMPARTIR -->
-<section class="slide" data-nota="Encuentros entre semestres. Los arcos son eso: el de primero hablando con el que ya pasó por lo mismo.">
-  <p class="prop e e1"><b>3/5</b> <span style="color:var(--crema)">pilar comunidad</span> · espacios para compartir</p>
-  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:120px;width:1700px">Que primero conozca a <span class="y">quien ya pasó por lo mismo.</span></h2>
-  <div class="semestres e e2">
-    <svg viewBox="0 0 1700 300" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
-      <path pathLength="1" class="arco" d="M60 150 Q 830 -260 1600 150" style="transition-delay:.6s"/>
-      <path pathLength="1" class="arco" d="M290 150 Q 830 -80 1370 150" style="transition-delay:.8s"/>
-      <path pathLength="1" class="arco" d="M520 150 Q 830 60 1140 150" style="transition-delay:1s"/>
-    </svg>
-    <p class="mano e e5" style="position:absolute;left:720px;top:-82px;width:260px;text-align:center;font-size:40px;background:var(--azul);line-height:1.2">consejos</p>
-    <p class="mano e e5" style="position:absolute;left:720px;top:10px;width:260px;text-align:center;font-size:40px;background:var(--azul);line-height:1.2;color:var(--amarillo)">experiencia</p>
-    <p class="mano e e5" style="position:absolute;left:740px;top:80px;width:220px;text-align:center;font-size:38px;background:var(--azul);line-height:1.2">parche</p>
-    <span class="sem" style="left:0">1</span>
-    <span class="sem" style="left:230px">2</span>
-    <span class="sem" style="left:460px">3</span>
-    <span class="sem y2" style="left:770px;font-size:40px !important">…</span>
-    <span class="sem y2" style="left:1080px">7</span>
-    <span class="sem y2" style="left:1310px">8</span>
-    <span class="sem y2" style="left:1540px;font-size:34px !important">último</span>
+<!-- · 1 UNA CARRERA UNIDA -->
+<section class="slide" data-nota="Una carrera unida. No es ir a todas las reuniones: es estar de verdad en el chat, con cercanía y también con el chiste. Y juntar a primero con último.">
+  <p class="prop e e1"><b>1/5</b> una carrera unida</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:120px;width:1000px">Que el chat de la carrera <span class="y">vuelva a sonar.</span></h2>
+  <ul class="puntos-d e e3" style="left:84px;top:600px;width:960px">
+    <li>Repres que <b>responden</b> y <b>cuentan lo que pasa</b>.</li>
+    <li>Un tono cercano: también hay espacio <b>para el chiste</b>.</li>
+    <li><b>Encuentros entre semestres</b>: primero aprende del que ya pasó por ahí.</li>
+  </ul>
+  <img class="fd-halo e e3" src="img/circulo-halftone.png" alt="" style="left:1500px;top:170px">
+  <div class="ficha-d e e4" style="top:290px;transform:rotate(2deg)">
+    <p class="fd-et">lo hizo un administrador eafit</p>
+    <p class="fd-marca">Nequi</p>
+    <p class="fd-n"><b>30 millones</b> de personas la usan para pasarse plata.</p>
+    <p class="fd-q">Es del grupo que preside <b>Juan Carlos Mora</b>.</p>
   </div>
-  <p class="cuerpo e e4" style="position:absolute;left:84px;top:905px;width:1760px;font-size:30px">Más encuentros entre estudiantes de <b>distintos semestres</b>: para conocernos y aprender de los que van adelante.</p>
-  <p class="num">18/23</p>
+  <p class="credito" style="right:80px;bottom:20px">Dato: Valora Analitik, 2026 (casi 30 millones)</p>
+  <p class="num">17/24</p>
 </section>
 
-<!-- · PROPUESTA 4: GESTIÓN DE REDES -->
-<section class="slide" data-nota="Redes. Lo de la izquierda es lo que hoy llega al grupo; lo de la derecha es lo que va a llegar.">
-  <p class="prop e e1"><b>4/5</b> <span style="color:var(--crema)">pilar información</span> · gestión de redes</p>
-  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:130px">Menos ruido. <span class="y">Más carrera.</span></h2>
-  <div style="position:absolute;left:84px;top:400px">
-    <p class="burbuja ruido e e2">Reenviado · reenviado · reenviado</p>
-    <p class="burbuja ruido e e2"><span class="tachon">¿alguien sabe si mañana hay clase?</span></p>
-    <p class="burbuja ruido e e3"><span class="tachon">cadena de 14 mensajes</span></p>
-    <p class="burbuja ruido e e3">🔇 grupo silenciado</p>
+<!-- · 2 MATRICULAR SABIENDO -->
+<section class="slide" data-nota="Hoy las recomendaciones son del año pasado y siempre se habla del mismo profe excelente y del mismo malo. Tres cosas: semestre, recomiendo o no, material de estudio. Hecha por estudiantes; la cuidan los que vienen.">
+  <p class="prop e e1"><b>2/5</b> matricular sabiendo</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:112px;width:1060px">Que nadie matricule <span class="y">a ciegas.</span></h2>
+  <ol class="pasos-d e e3" style="left:84px;top:470px;width:980px">
+    <li><b>1</b><span><em>En qué semestre la viste.</em> Para que la opinión no sea de hace años.</span></li>
+    <li><b>2</b><span><em>La recomiendas o no.</em> Sobre la clase, nunca sobre la persona.</span></li>
+    <li><b>3</b><span><em>Material de estudio.</em> Apuntes y parciales de quienes ya la vieron.</span></li>
+  </ol>
+  <p class="mano e e5" style="position:absolute;left:90px;top:900px;font-size:48px">hecha por estudiantes. la cuidan los que vienen.</p>
+  <img class="fd-halo e e3" src="img/circulo-halftone.png" alt="" style="left:1500px;top:170px">
+  <div class="ficha-d e e4" style="top:290px;transform:rotate(-2deg)">
+    <p class="fd-et">lo hizo un administrador eafit</p>
+    <p class="fd-marca">EasyFly</p>
+    <p class="fd-n"><b>Dos aerolíneas</b>: AeroRepública, hoy Wingo, y EasyFly, que pasó de 4 a 20 aviones.</p>
+    <p class="fd-q">Las fundó <b>Alfonso Ávila</b>.</p>
   </div>
-  <svg class="e e4" viewBox="0 0 200 200" style="position:absolute;left:800px;top:450px;width:240px">
-    <path d="M20 30 H180 L115 110 V170 L85 185 V110 Z" fill="var(--amarillo)"/>
+  <p class="credito" style="right:80px;bottom:20px">Dato: Bloomberg Línea, 2022; Portafolio</p>
+  <p class="num">18/24</p>
+</section>
+
+<!-- · 3 ASAMBLEAS QUE SIRVAN -->
+<section class="slide" data-nota="Caso real: en la última asamblea se quejaron de un profe que no da esa materia hace dos años. Recorrer los tres pasos.">
+  <p class="prop e e1"><b>3/5</b> asambleas que sirvan</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:112px;width:1020px">Que lo que se diga <span class="y">llegue a donde tiene que llegar.</span></h2>
+  <p class="cuerpo e e3" style="position:absolute;left:84px;top:560px;width:940px;font-size:32px">En la última asamblea se quejaron de un profe que <b>no da esa materia hace dos años</b>.</p>
+  <div class="tres-pasos e e4">
+    <p><b>1</b>Lo que se dice en la asamblea</p><i>→</i>
+    <p><b>2</b>Anotado con materia y semestre</p><i>→</i>
+    <p class="fin"><b>3</b>Le llega al profe correcto</p>
+  </div>
+  <img class="fd-halo e e3" src="img/circulo-halftone.png" alt="" style="left:1500px;top:170px">
+  <div class="ficha-d e e4" style="top:290px;transform:rotate(2deg)">
+    <p class="fd-et">lo hizo un administrador eafit</p>
+    <p class="fd-marca">Postobón</p>
+    <p class="fd-n">Convirtió cajitas de Hit en <b>+45.000 pupitres</b> para colegios públicos.</p>
+    <p class="fd-q">La preside <b>Miguel Escobar</b>.</p>
+  </div>
+  <p class="credito" style="right:80px;bottom:20px">Dato: Postobón vía La República, 2023</p>
+  <p class="num">19/24</p>
+</section>
+
+<!-- · 4 MENOS RUIDO -->
+<section class="slide" data-nota="Ser el puente de información. La línea de la izquierda es lo que hoy llega al grupo; nosotros filtramos; a la derecha, lo que va a llegar. Que en primero nadie esté perdido.">
+  <p class="prop e e1"><b>4/5</b> ser el puente</p>
+  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:120px;line-height:1">Menos ruido.<br><span class="y">Más carrera.</span></h2>
+  <svg class="senal-d" viewBox="0 0 1160 220" aria-hidden="true">
+    <path class="t-ruido" pathLength="1" d="M0,90 L20,181 L40,169 L60,63 L80,124 L100,184 L120,151 L140,190 L160,178 L180,46 L200,185 L220,33 L240,150 L260,96 L280,171 L300,89 L320,79 L340,150 L360,168 L380,170 L400,151 L420,131 L440,68 L460,89 L480,68 L500,163 L560,110"/>
+    <path class="t-limpio" pathLength="1" d="M560,110 L560,110.0 L565,104.5 L570,99.0 L575,93.7 L580,88.4 L585,83.2 L590,78.2 L595,73.4 L600,68.9 L605,64.5 L610,60.5 L615,56.8 L620,53.4 L625,50.3 L630,47.6 L635,45.3 L640,43.4 L645,41.9 L650,40.9 L655,40.2 L660,40.0 L665,40.2 L670,40.9 L675,41.9 L680,43.4 L685,45.3 L690,47.6 L695,50.3 L700,53.4 L705,56.8 L710,60.5 L715,64.5 L720,68.9 L725,73.4 L730,78.2 L735,83.2 L740,88.4 L745,93.7 L750,99.0 L755,104.5 L760,110.0 L765,115.5 L770,121.0 L775,126.3 L780,131.6 L785,136.8 L790,141.8 L795,146.6 L800,151.1 L805,155.5 L810,159.5 L815,163.2 L820,166.6 L825,169.7 L830,172.4 L835,174.7 L840,176.6 L845,178.1 L850,179.1 L855,179.8 L860,180.0 L865,179.8 L870,179.1 L875,178.1 L880,176.6 L885,174.7 L890,172.4 L895,169.7 L900,166.6 L905,163.2 L910,159.5 L915,155.5 L920,151.1 L925,146.6 L930,141.8 L935,136.8 L940,131.6 L945,126.3 L950,121.0 L955,115.5 L960,110.0 L965,104.5 L970,99.0 L975,93.7 L980,88.4 L985,83.2 L990,78.2 L995,73.4 L1000,68.9 L1005,64.5 L1010,60.5 L1015,56.8 L1020,53.4 L1025,50.3 L1030,47.6 L1035,45.3 L1040,43.4 L1045,41.9 L1050,40.9 L1055,40.2 L1060,40.0 L1065,40.2 L1070,40.9 L1075,41.9 L1080,43.4 L1085,45.3 L1090,47.6 L1095,50.3 L1100,53.4 L1105,56.8 L1110,60.5 L1115,64.5 L1120,68.9 L1125,73.4 L1130,78.2 L1135,83.2 L1140,88.4 L1145,93.7 L1150,99.0 L1155,104.5 L1160,110.0"/>
+    <circle cx="560" cy="110" r="46" fill="var(--amarillo)"/>
+    <text x="560" y="122" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="30" fill="var(--tinta)">REPRES</text>
   </svg>
-  <p class="mano e e4" style="position:absolute;left:780px;top:700px;font-size:44px;width:280px;text-align:center;color:var(--amarillo)">lo filtramos</p>
-  <div style="position:absolute;left:1110px;top:440px">
-    <p class="burbuja limpia e e5"><i>Asamblea</i>Lo que se decidió, en corto</p>
-    <p class="burbuja limpia e e5"><i>EAFIT</i>Agenda institucional</p>
-    <p class="burbuja limpia e e6"><i>Pregrado</i>Redes de la carrera, al día</p>
+  <ul class="tres-d e e5" style="left:84px;top:740px">
+    <li><b>Asamblea</b>lo que se decidió, en corto</li>
+    <li><b>EAFIT</b>si viene un presidente o un evento</li>
+    <li><b>Primer semestre</b>lo que nadie te explica</li>
+  </ul>
+  <div class="cel-d e e3" aria-label="Celular con el grupo de la carrera">
+    <p class="cd-cab">Admin EAFIT</p>
+    <p class="cd-m">📌 <b>Asamblea:</b> se aprobó el cambio de horario de Micro.</p>
+    <p class="cd-m">📅 <b>EAFIT:</b> el jueves viene un invitado al auditorio. Cupos abiertos.</p>
+    <p class="cd-m">👋 <b>Primer semestre:</b> así se inscribe un cambio de grupo.</p>
   </div>
-  <p class="cuerpo e e6" style="position:absolute;left:84px;top:880px;width:1700px;font-size:30px">Filtramos lo que llega al grupo, manejamos las redes del pregrado y las conectamos con la <b>agenda institucional de EAFIT</b>.</p>
-  <p class="num">19/23</p>
+  <p class="num">20/24</p>
 </section>
 
-<!-- · PROPUESTA 5: CAMPAÑA PRO DEMOCRACIA -->
-<section class="slide" data-nota="Última propuesta, y es una invitación: votar y participar. Aquí se pide el voto sin pedirlo.">
-  <p class="prop e e1"><b>5/5</b> <span style="color:var(--crema)">pilar presencia</span> · campaña pro democracia</p>
-  <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:110px;width:960px">Una representación fuerte empieza con <span class="y">estudiantes que se hacen escuchar.</span></h2>
-  <p class="mano e e5" style="position:absolute;left:90px;top:860px;font-size:54px">los vamos a motivar a votar y a participar.</p>
-  <div class="papel e e2" style="left:1150px;top:180px;width:660px;height:700px;transform:rotate(-2deg);padding:64px 70px">
-    <p class="mano" style="color:var(--azul);font-size:44px">tarjetón</p>
-    <p class="d" style="color:var(--tinta);font-size:44px;margin:6px 0 26px">Marque con una X</p>
-    <div class="casilla"><span class="box"></span><span class="d">Votar</span></div>
-    <div class="casilla"><span class="box"></span><span class="d">Participar</span></div>
-    <div class="casilla"><span class="box"></span><span class="d">Hacerse<br>escuchar</span></div>
+<!-- · 5 VOTAR -->
+<section class="slide" data-nota="Aquí se pide el voto sin pedirlo. Con marcas y con las duplas de otras carreras: incentivos para que la gente vote. Remate: no necesariamente por nosotros. Por todos.">
+  <p class="prop e e1"><b>5/5</b> votar</p>
+  <p class="d e e1" style="position:absolute;left:80px;top:190px;font-size:72px;color:#AFC0EE">No necesariamente <span class="tachon">por nosotros.</span></p>
+  <h2 class="d e e2" style="position:absolute;left:80px;top:320px;font-size:220px"><span class="y">Por todos.</span></h2>
+  <p class="cuerpo e e4" style="position:absolute;left:84px;top:620px;width:900px;font-size:34px">Casi nadie vota. Con <b>marcas</b> y con las <b>duplas de otras carreras</b>, incentivos para que toda la universidad se haga escuchar.</p>
+  <img class="fd-halo e e3" src="img/circulo-halftone.png" alt="" style="left:1500px;top:180px">
+  <div class="ficha-d e e4" style="top:300px;transform:rotate(-2deg)">
+    <p class="fd-et">lo hizo una administradora eafit</p>
+    <p class="fd-marca" style="font-size:96px">Mercedes Campuzano</p>
+    <p class="fd-n">Empezó vendiendo chanclas a sus compañeras de EAFIT. Llegó a <b>27 tiendas.</b></p>
+    <p class="fd-q">Creó su marca mientras estudiaba Administración de Negocios.</p>
   </div>
-  <div class="cinta" style="left:1180px;top:158px;transform:rotate(-12deg)"></div>
-  <svg class="rayos e e4" viewBox="0 0 300 300" style="position:absolute;left:1640px;top:40px;width:240px;transform:rotate(18deg)">
-    <path d="M40 140 L18 60 L58 52 Z"/><path d="M98 104 L96 14 L136 20 Z"/><path d="M160 112 L196 34 L226 58 Z"/><path d="M196 166 L276 140 L282 178 Z"/>
-  </svg>
-  <p class="num">20/23</p>
+  <p class="credito" style="right:80px;bottom:20px">Dato: El Colombiano</p>
+  <p class="num">21/24</p>
 </section>
 
 <!-- · NO SOMOS -->
@@ -478,7 +732,7 @@ body{font-family:var(--texto);color:var(--crema)}
   <p class="d e e2" style="position:absolute;left:80px;top:330px;font-size:120px">de los <span class="tachon">desparchados</span></p>
   <p class="d e e3" style="position:absolute;left:80px;top:490px;font-size:120px">ni de los que llegaron</p>
   <p class="d e e4" style="position:absolute;left:80px;top:650px;font-size:120px"><span class="tachon">por descarte.</span></p>
-  <p class="num">21/23</p>
+  <p class="num">22/24</p>
 </section>
 
 <!-- · SOMOS -->
@@ -488,7 +742,7 @@ body{font-family:var(--texto);color:var(--crema)}
   </svg>
   <h2 class="d e e1" style="position:absolute;left:80px;top:190px;font-size:160px;width:1500px">Somos la carrera<br>que va a <span class="y">dirigir<br>el futuro.</span></h2>
   <p class="mano e e4" style="position:absolute;left:90px;top:760px;font-size:62px;color:var(--amarillo)">por eso queremos ser sus representantes.</p>
-  <p class="firma e e5">Emmanuel Ortiz Serna <span class="y">&amp;</span> Sara &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Administración de Negocios · EAFIT</span></p>
+  <p class="firma e e5">Emmanuel Ortiz Serna <span class="y">&amp;</span> Sara Betancourth &nbsp;·&nbsp; <span style="font-weight:500;color:#DDE5FA">Administración de Negocios · EAFIT</span></p>
 </section>
 
 <!-- · FUENTES -->
@@ -503,7 +757,7 @@ body{font-family:var(--texto);color:var(--crema)}
     <li><b>Carrera de cada uno de los 16</b>: publicación de Instagram de @eskole (rectora de EAFIT), 23 de octubre de 2026, con las fichas de Universidad EAFIT.</li>
     <li><b>Fotos</b>: Grupo Bancolombia, Cambio, Valora Analitik, El Colombiano, El Espectador, La República y Universidad EAFIT. Uso académico.</li>
   </ul>
-  <p class="num">23/23</p>
+  <p class="num">24/24</p>
 </section>
 
 </div>
@@ -526,18 +780,20 @@ body{font-family:var(--texto);color:var(--crema)}
   let i=Math.max(0,Math.min(slides.length-1,(parseInt(params.get('s')||location.hash.slice(1)||'1',10)||1)-1));
   if(params.has('estatico')){document.body.classList.add('estatico');slides.forEach(s=>s.classList.add('estatico'));document.getElementById('ayuda').style.display='none'}
   function ajustar(){const k=Math.min(innerWidth/1920,innerHeight/1080);esc.style.transform='translate(-50%,-50%) scale('+k+')'}
+  function adelante(){const s=slides[i];if(s.dataset.pasos&&!s.classList.contains('paso2')){s.classList.add('paso2');return}ir(i+1)}
+  function atras(){const s=slides[i];if(s.classList.contains('paso2')){s.classList.remove('paso2');return}ir(i-1)}
   function ir(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('activa',j===i));history.replaceState(null,'','#'+(i+1))}
   addEventListener('resize',ajustar);ajustar();ir(i);
   setTimeout(()=>{const h=document.getElementById('ayuda');h.style.transition='opacity .6s';h.style.opacity='0'},4000);
   addEventListener('keydown',e=>{
-    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();ir(i+1)}
-    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ir(i-1)}
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();adelante()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();atras()}
     else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
     else if(e.key==='Home')ir(0);else if(e.key==='End')ir(slides.length-1);
   });
-  addEventListener('click',e=>{ if(e.clientX>innerWidth/3) ir(i+1); else ir(i-1); });
+  addEventListener('click',e=>{ if(e.clientX>innerWidth/3) adelante(); else atras(); });
   let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-  addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)ir(dx<0?i+1:i-1);x0=null});
+  addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?adelante():atras());x0=null});
 })();
 </script>
 </body>
